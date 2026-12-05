@@ -1,6 +1,6 @@
 <div align="center">
   <img src="svg/gosaldo.svg" alt="Logo GOSALDO" width="120" />
-  <h1>G O S A L D O</h1>
+  <h1>W A R S A L D O</h1>
   <h3><strong>GUDANG MESIN UANG</strong></h3>
   <p><em>Autonomous Quantitative Foundry &amp; Algorithmic Execution Engine</em></p>
 
