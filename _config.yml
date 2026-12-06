@@ -1,3 +1,7 @@
-baseURL: "https://gosaldo.github.io"
-title: Gudang Mesin Uang Masa Depan
-logo: /svg/gosaldo.svg
+title: "Bu Vida — Ibu Kehidupan"
+description: "Bu Vida adalah startup mesin keuangan masa depan. Melahirkan dan menjaga kehidupan agar tetap damai, sejahtera, dan bahagia."
+url: "https://buvida.github.io"
+baseurl: ""
+lang: id
+logo: /assets/buvida-mark.svg
+markdown: kramdown

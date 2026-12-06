@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bu Vida Emblem">
+  <defs>
+    <linearGradient id="markBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0B0D"/>
+      <stop offset="100%" stop-color="#141418"/>
+    </linearGradient>
+    <linearGradient id="markGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E6B8"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9E7F26"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#markBg)" stroke="#27272A" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#3F3F46" stroke-width="1" stroke-opacity="0.7"/>
+  <path d="M 20 20 A 17 17 0 0 0 20 44" fill="none" stroke="url(#markGold)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 44 20 A 17 17 0 0 1 44 44" fill="none" stroke="url(#markGold)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 23.5 40.5 A 12 12 0 0 0 40.5 40.5" fill="none" stroke="#E5C76B" stroke-width="1.6" stroke-linecap="round"/>
+  <polygon points="32,23 41,32 32,41 23,32" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-opacity="0.75"/>
+  <circle cx="32" cy="32" r="3.4" fill="#F5E6B8"/>
+</svg>

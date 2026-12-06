@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Bu Vida Portal — Gerbang Web &amp; Arsitektur Mesin Keuangan Masa Depan">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#0F0F12"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </linearGradient>
+    <radialGradient id="warmAura" cx="82%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#D4AF37" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5E6B8" stop-opacity="0.52"/>
+      <stop offset="48%" stop-color="#D4AF37" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="72%" stop-color="#E7E5E4"/>
+      <stop offset="100%" stop-color="#D6C7A1"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#E5C76B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="goldTopAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#E5C76B" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cradleArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E2B3"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#786324"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="1" y="1" width="1198" height="338" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes calmPulse {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.5; }
+    }
+    .pulse-soft { animation: calmPulse 5.4s ease-in-out infinite; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .serif { font-family: Georgia, 'Times New Roman', Times, serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  </style>
+
+  <g clip-path="url(#frameClip)">
+    <rect x="0" y="0" width="1200" height="340" fill="url(#bg)"/>
+    <rect x="0" y="0" width="1200" height="340" fill="url(#warmAura)"/>
+
+    <!-- Subtle structural guides -->
+    <line x1="790" y1="36" x2="790" y2="304" stroke="#27272A" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="88" y1="268" x2="730" y2="268" stroke="#27272A" stroke-width="1" stroke-opacity="0.5"/>
+    <path d="M 28 24 L 28 40 M 20 32 L 36 32" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.35"/>
+    <path d="M 1172 300 L 1172 316 M 1164 308 L 1180 308" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.35"/>
+    <rect x="56" y="1" width="340" height="1.5" fill="url(#goldTopAccent)"/>
+
+    <!-- LEFT CONTENT -->
+    <circle cx="92" cy="78" r="3" fill="#D4AF37"/>
+    <text x="106" y="82" class="sans" font-size="11.5" font-weight="600" letter-spacing="3.5" fill="#D4AF37">
+      PORTAL WEB  ·  ARSITEKTUR &amp; PUSTAKA EKOSISTEM
+    </text>
+
+    <text x="86" y="156" class="serif" font-size="66" font-weight="400" letter-spacing="10" fill="url(#titleGrad)">
+      BU VIDA
+    </text>
+
+    <rect x="88" y="176" width="184" height="1.5" fill="url(#goldLine)"/>
+
+    <text x="88" y="213" class="sans" font-size="16" font-weight="500" fill="#EAEAEF" letter-spacing="0.2">
+      Ibu Kehidupan · Startup Mesin Keuangan Masa Depan.
+    </text>
+    <text x="88" y="240" class="sans" font-size="14" font-weight="400" fill="#9E9EA8" letter-spacing="0.2">
+      Gerbang arsitektur sistem, pustaka riset, dan aplikasi web untuk hidup damai, sejahtera, dan bahagia.
+    </text>
+
+    <!-- Bottom domain & status strip -->
+    <text x="88" y="297" class="mono" font-size="11" letter-spacing="2.2" fill="#D4AF37">
+      BUVIDA.GITHUB.IO
+    </text>
+    <circle cx="242" cy="293" r="2" fill="#52525B"/>
+    <text x="256" y="297" class="sans" font-size="11" font-weight="600" letter-spacing="2.4" fill="#8A8A94">
+      FOUNDRY  ·  PERISAI  ·  KESEJAHTERAAN
+    </text>
+
+    <!-- RIGHT GEOMETRIC ARCHITECTURAL SANCTUARY -->
+    <g transform="translate(992, 162)">
+      <circle cx="0" cy="0" r="64" fill="url(#coreGlow)" class="pulse-soft"/>
+
+      <!-- Outer calibrated architectural rings (3 layers) -->
+      <circle cx="0" cy="0" r="102" fill="none" stroke="#27272A" stroke-width="1" stroke-dasharray="2 6"/>
+      <circle cx="0" cy="0" r="80" fill="none" stroke="#3F3F46" stroke-width="1" stroke-opacity="0.75"/>
+      <circle cx="0" cy="0" r="56" fill="none" stroke="#27272A" stroke-width="1"/>
+
+      <!-- Cardinal precision markers -->
+      <line x1="0" y1="-110" x2="0" y2="-95" stroke="#D4AF37" stroke-width="1.2" stroke-opacity="0.65"/>
+      <line x1="0" y1="95" x2="0" y2="110" stroke="#D4AF37" stroke-width="1.2" stroke-opacity="0.65"/>
+      <line x1="-110" y1="0" x2="-95" y2="0" stroke="#52525B" stroke-width="1"/>
+      <line x1="95" y1="0" x2="110" y2="0" stroke="#52525B" stroke-width="1"/>
+
+      <!-- 3 orbital nodes representing 3 architectural layers -->
+      <circle cx="0" cy="-80" r="3.2" fill="#E5C76B"/>
+      <circle cx="69" cy="40" r="3.2" fill="#D4AF37"/>
+      <circle cx="-69" cy="40" r="3.2" fill="#D4AF37"/>
+
+      <!-- Inner cradling sanctuary mark -->
+      <path d="M -38 -38 A 54 54 0 0 0 -38 38" fill="none" stroke="url(#cradleArc)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 38 -38 A 54 54 0 0 1 38 38" fill="none" stroke="url(#cradleArc)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M -27 25 A 36 36 0 0 0 27 25" fill="none" stroke="#E5C76B" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.85"/>
+
+      <!-- Core precision diamond & life seed -->
+      <polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="#D4AF37" stroke-width="1.1" stroke-opacity="0.7"/>
+      <circle cx="0" cy="0" r="8" fill="#D4AF37" fill-opacity="0.18" stroke="#E5C76B" stroke-width="1.3"/>
+      <circle cx="0" cy="0" r="3.2" fill="#F5E6B8"/>
+    </g>
+
+    <text x="992" y="297" text-anchor="middle" class="mono" font-size="10" letter-spacing="2.6" fill="#71717A">
+      ARSITEKTUR  ·  24/7 OTONOM
+    </text>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="338" rx="16" fill="none" stroke="#242428" stroke-width="1.2"/>
+</svg>
