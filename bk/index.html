@@ -2,12 +2,16 @@
 <html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>TABRANIJ — Buku Pegangan Metode GT | Dokumentasi Modern</title>
-  <meta name="description" content="Dokumentasi teknis standar dunia untuk Buku Pegangan Metode GT (Grafik Tabranij). Analisis lilin harga, model TARI, rumus rentang matematis, dan manajemen risiko presisi." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text x='50' y='68' font-size='50' font-weight='bold' fill='white' text-anchor='middle'>GT</text></svg>" />
-  
-  <!-- CSS Design System -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidaal · Pustaka Metode GT (TABRANIJ)</title>
+  <meta name="description" content="Buku Pegangan Metode GT (Grafik Tabranij) — Ekosistem Vidaal (Kehidupan yang Bernilai). Analisis lilin harga, titik TARI, rumus rentang matematis, dan manajemen risiko." />
+  <meta name="theme-color" content="#09090B" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/vidaal-favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/vidaal-mark.svg" />
+  <link rel="apple-touch-icon" href="../assets/vidaal-emblem.png" />
+  <meta property="og:site_name" content="Vidaal — Kehidupan yang Bernilai" />
+  <meta property="og:title" content="Vidaal · Pustaka Metode GT (TABRANIJ)" />
+  <meta property="og:image" content="https://vidaal.github.io/assets/vidaal-seal.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -17,251 +21,118 @@
   <!-- Mobile Drawer Backdrop -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-  <!-- Main Three-Column Layout Container -->
+  <!-- Main Three-Column Layout -->
   <div class="doc-container">
 
     <!-- ==========================================
-         KOLOM 1 (KIRI): SIDEBAR NAVIGASI
+         KOLOM 1 (KIRI): SIDEBAR NAVIGASI VIDAAL
          ========================================== -->
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Pustaka Metode GT">
       <div class="sidebar-header">
         <a href="#index" class="brand-wrapper">
-          <div class="brand-logo">丰</div>
+          <img src="../assets/vidaal-emblem.png" alt="Logo Vidaal" class="brand-emblem" />
           <div class="brand-text">
-            <h1>TABRANIJ</h1>
-            <span>Metode GT · Docs</span>
+            <span class="brand-name">VIDAAL</span>
+            <span class="brand-sub">Pustaka Metode GT</span>
           </div>
         </a>
-        <div class="version-badge">v3.2 PRO</div>
+        <a href="../" class="portal-pill" title="Kembali ke Portal Utama Vidaal">← Portal</a>
       </div>
 
-      <!-- Quick Search Trigger Button (Ctrl + K) -->
-      <button type="button" class="search-trigger" id="searchTrigger" aria-label="Cari dokumentasi">
-        <div class="search-trigger-text">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Quick Search Trigger (Ctrl + K) -->
+      <button type="button" class="search-trigger" id="searchTrigger" aria-label="Cari materi buku">
+        <span class="search-trigger-text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span>Cari dokumentasi...</span>
-        </div>
+          <span>Cari bab &amp; istilah…</span>
+        </span>
         <kbd class="search-kbd">Ctrl K</kbd>
       </button>
 
-      <!-- Navigation Tree -->
-      <nav class="sidebar-nav">
-        <!-- Beranda -->
-        <div class="nav-group open">
-          <button type="button" class="nav-group-title">
-            <span>Beranda</span>
-            <span class="chevron">▶</span>
-          </button>
-          <div class="nav-group-items">
-            <a href="#index" class="nav-link active" data-chapter="index">
-              <span>Ringkasan & Filosofi</span>
-              <span class="nav-link-num">00</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bagian I · Fondasi -->
-        <div class="nav-group open">
-          <button type="button" class="nav-group-title">
-            <span>I · Fondasi</span>
-            <span class="chevron">▶</span>
-          </button>
-          <div class="nav-group-items">
-            <a href="#01-pengenalan" class="nav-link" data-chapter="01-pengenalan">
-              <span>1. Pengenalan</span>
-              <span class="nav-link-num">01</span>
-            </a>
-            <a href="#02-konsep-gt" class="nav-link" data-chapter="02-konsep-gt">
-              <span>2. Konsep Metode GT</span>
-              <span class="nav-link-num">02</span>
-            </a>
-            <a href="#03-parameter-tabranij" class="nav-link" data-chapter="03-parameter-tabranij">
-              <span>3. Parameter TABRANIJ</span>
-              <span class="nav-link-num">03</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bagian II · Membaca Grafik -->
-        <div class="nav-group open">
-          <button type="button" class="nav-group-title">
-            <span>II · Membaca Grafik</span>
-            <span class="chevron">▶</span>
-          </button>
-          <div class="nav-group-items">
-            <a href="#04-membaca-candle" class="nav-link" data-chapter="04-membaca-candle">
-              <span>4. Membaca Candle</span>
-              <span class="nav-link-num">04</span>
-            </a>
-            <a href="#05-bias-arah-struktur" class="nav-link" data-chapter="05-bias-arah-struktur">
-              <span>5. Bias, Arah, Struktur</span>
-              <span class="nav-link-num">05</span>
-            </a>
-            <a href="#06-multi-candle-timeframe" class="nav-link" data-chapter="06-multi-candle-timeframe">
-              <span>6. Multi-Candle & TF</span>
-              <span class="nav-link-num">06</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bagian III · Eksekusi -->
-        <div class="nav-group open">
-          <button type="button" class="nav-group-title">
-            <span>III · Eksekusi</span>
-            <span class="chevron">▶</span>
-          </button>
-          <div class="nav-group-items">
-            <a href="#07-entry-exit" class="nav-link" data-chapter="07-entry-exit">
-              <span>7. Entry & Exit</span>
-              <span class="nav-link-num">07</span>
-            </a>
-            <a href="#08-manajemen-risiko" class="nav-link" data-chapter="08-manajemen-risiko">
-              <span>8. Manajemen Risiko</span>
-              <span class="nav-link-num">08</span>
-            </a>
-            <a href="#09-contoh-kasus" class="nav-link" data-chapter="09-contoh-kasus">
-              <span>9. Contoh Kasus</span>
-              <span class="nav-link-num">09</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bagian IV · Alat & Disiplin -->
-        <div class="nav-group open">
-          <button type="button" class="nav-group-title">
-            <span>IV · Alat & Disiplin</span>
-            <span class="chevron">▶</span>
-          </button>
-          <div class="nav-group-items">
-            <a href="#10-tool-visualizer" class="nav-link" data-chapter="10-tool-visualizer">
-              <span>10. Tool Visualizer</span>
-              <span class="nav-link-num">10</span>
-            </a>
-            <a href="#11-checklist-harian" class="nav-link" data-chapter="11-checklist-harian">
-              <span>11. Checklist Harian</span>
-              <span class="nav-link-num">11</span>
-            </a>
-            <a href="#12-glosarium" class="nav-link" data-chapter="12-glosarium">
-              <span>12. Glosarium</span>
-              <span class="nav-link-num">12</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Bagian V · Finansial -->
-        <div class="nav-group open">
-          <button type="button" class="nav-group-title">
-            <span>V · Finansial</span>
-            <span class="chevron">▶</span>
-          </button>
-          <div class="nav-group-items">
-            <a href="#13-nasihat-investasi" class="nav-link" data-chapter="13-nasihat-investasi">
-              <span>13. Nasihat Investasi</span>
-              <span class="nav-link-num">13</span>
-            </a>
-            <a href="#14-jurnal-trading" class="nav-link" data-chapter="14-jurnal-trading">
-              <span>14. Jurnal Trading</span>
-              <span class="nav-link-num">14</span>
-            </a>
-            <a href="#15-mengelola-keuntungan" class="nav-link" data-chapter="15-mengelola-keuntungan">
-              <span>15. Mengelola Keuntungan</span>
-              <span class="nav-link-num">15</span>
-            </a>
-          </div>
-        </div>
-      </nav>
+      <!-- Auto-generated Chapter Navigation Tree -->
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
 
       <!-- Sidebar Footer Links -->
       <div class="sidebar-footer">
-        <a href="https://surgasi.github.io/tabranij/" target="_blank" rel="noopener" class="sidebar-action-btn">
-          <span>✨ Lab 3D</span>
-        </a>
-        <a href="https://github.com/surgasi/surgasi.github.io" target="_blank" rel="noopener" class="sidebar-action-btn">
-          <span>GitHub</span>
-        </a>
+        <a href="../tabranij/" class="sidebar-action-btn">Lab 3D</a>
+        <a href="https://github.com/vidaal/vidaal.github.io/tree/main/bk/content" target="_blank" rel="noopener" class="sidebar-action-btn">Folder .md</a>
       </div>
     </aside>
 
     <!-- ==========================================
-         KOLOM 2 (TENGAH): MAIN DOCUMENTATION AREA
+         KOLOM 2 (TENGAH): AREA BACA UTAMA
          ========================================== -->
     <main class="main-wrapper">
-      <!-- Sticky Top Bar for Navigation & Mobile Controls -->
       <header class="top-nav">
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu">
-            ☰
-          </button>
+        <div class="top-nav-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Daftar Bab">☰</button>
           <div class="breadcrumbs">
-            <a href="#index">Dokumentasi</a>
+            <a href="#index">Pustaka GT</a>
             <span class="separator">/</span>
             <span id="breadcrumbCategory">Beranda</span>
             <span class="separator">/</span>
-            <span class="current" id="breadcrumbCurrent">Ringkasan</span>
+            <span class="current" id="breadcrumbCurrent">Ringkasan &amp; Filosofi</span>
           </div>
         </div>
 
         <div class="top-actions">
-          <button type="button" class="sidebar-action-btn" id="themeToggleBtn" title="Beralih Tema">
-            ☀️ Terang
+          <a href="https://github.com/vidaal/vidaal.github.io/edit/main/bk/content/00-ringkasan.md" target="_blank" rel="noopener" class="top-btn edit-btn" id="editChapterBtn" title="Edit isi bab ini langsung di GitHub">
+            ✎ Edit Bab
+          </a>
+          <button type="button" class="top-btn" id="themeToggleBtn" title="Beralih Tema">
+            Terang
           </button>
-          <button type="button" class="mobile-code-btn" id="mobileCodeBtn" aria-label="Buka Panel Kode">
-            💻 Simulator & Kode
+          <button type="button" class="mobile-code-btn" id="mobileCodeBtn" aria-label="Buka Panel Rumus &amp; Simulator">
+            Simulator
           </button>
         </div>
       </header>
 
-      <!-- Main Dynamic Content Article -->
       <article class="content-article">
-        <div id="contentArea">
-          <!-- Dynamically populated by app.js from chapters.js -->
+        <div class="chapter-badge" id="chapterBadge">METODE GT · GRAFIK TABRANIJ</div>
+        <div id="contentArea" class="markdown-body">
+          <p class="loading-note">Memuat materi…</p>
         </div>
 
-        <!-- Bottom Prev / Next Pagination Cards -->
+        <!-- Prev / Next Pagination -->
         <div class="pagination-container" id="paginationContainer"></div>
 
-        <!-- Document Footer -->
+        <!-- Synchronized Vidaal Article Footer -->
         <footer class="article-footer">
-          <div>Metode GT · <strong>TABRANIJ Pro</strong></div>
-          <div>Buku Pegangan Edisi Grup Investasi & Trading</div>
+          <div><strong>Vidaal</strong> · Kehidupan yang Bernilai</div>
+          <div class="article-footer-links">
+            <a href="../">Portal</a>
+            <span>·</span>
+            <a href="https://github.com/vidaal/vidaal.github.io/blob/main/bk/PANDUAN-EDIT.md" target="_blank" rel="noopener">Panduan Edit</a>
+            <span>·</span>
+            <a href="https://github.com/vidaal" target="_blank" rel="noopener">GitHub @vidaal</a>
+          </div>
         </footer>
       </article>
     </main>
 
     <!-- ==========================================
-         KOLOM 3 (KANAN): CODE & SPEC PREVIEW PANEL
+         KOLOM 3 (KANAN): RUMUS, KODE & SIMULATOR
          ========================================== -->
-    <aside class="code-panel" id="codePanel">
+    <aside class="code-panel" id="codePanel" aria-label="Panel Rumus, Kode, dan Simulator TARI">
       <div class="panel-header">
         <div class="panel-tabs">
-          <button type="button" class="panel-tab-btn active" id="tabBtnSpec">
-            <span>📐 Rumus</span>
-          </button>
-          <button type="button" class="panel-tab-btn" id="tabBtnCode">
-            <span>💻 Kode</span>
-          </button>
-          <button type="button" class="panel-tab-btn" id="tabBtnSim">
-            <span>⚡ Simulator</span>
-          </button>
+          <button type="button" class="panel-tab-btn active" id="tabBtnSpec">Rumus</button>
+          <button type="button" class="panel-tab-btn" id="tabBtnCode">Kode</button>
+          <button type="button" class="panel-tab-btn" id="tabBtnSim">Simulator</button>
         </div>
-
-        <button type="button" class="copy-btn" id="copyCodeBtn" title="Salin Kode">
-          <span>📋 Salin</span>
-        </button>
+        <button type="button" class="copy-btn" id="copyCodeBtn" title="Salin Kode">Salin</button>
       </div>
 
       <div class="panel-body">
-        <!-- TAB 1: RUMUS & SPEK PARAMETER -->
+        <!-- TAB 1: RUMUS & SPEK -->
         <div class="tab-pane active" id="paneSpec">
-          <div id="specContent">
-            <!-- Dynamically populated per chapter -->
-          </div>
+          <div id="specContent"></div>
         </div>
 
-        <!-- TAB 2: CODE SNIPPET (JS, PYTHON, PINESCRIPT) -->
+        <!-- TAB 2: CONTOH KODE -->
         <div class="tab-pane" id="paneCode">
           <div class="lang-pills">
             <button type="button" class="lang-pill active" data-lang="javascript">JavaScript</button>
@@ -271,75 +142,67 @@
           <pre class="code-container"><code id="codeContent"></code></pre>
         </div>
 
-        <!-- TAB 3: LIVE INTERACTIVE TABRANIJ CALCULATOR -->
+        <!-- TAB 3: LIVE INTERACTIVE TARI SIMULATOR -->
         <div class="tab-pane" id="paneSim">
           <div class="simulator-box">
-            <div style="font-size:0.75rem; font-weight:700; color:#38bdf8; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.6rem;">
-              ⚡ Live Tester TARI
-            </div>
+            <div class="sim-kicker">LIVE SIMULATOR · TARI</div>
 
-            <!-- Presets -->
             <div class="sim-presets">
-              <button type="button" class="preset-btn" data-preset="bullish">🟢 Bullish</button>
-              <button type="button" class="preset-btn" data-preset="bearish">🔴 Bearish</button>
-              <button type="button" class="preset-btn" data-preset="hammer">🔨 Hammer</button>
-              <button type="button" class="preset-btn" data-preset="doji">⚖️ Doji</button>
-              <button type="button" class="preset-btn" data-preset="star">⭐ Shooting Star</button>
+              <button type="button" class="preset-btn" data-preset="bullish">Bullish</button>
+              <button type="button" class="preset-btn" data-preset="bearish">Bearish</button>
+              <button type="button" class="preset-btn" data-preset="hammer">Hammer</button>
+              <button type="button" class="preset-btn" data-preset="doji">Doji</button>
+              <button type="button" class="preset-btn" data-preset="star">Shooting Star</button>
             </div>
 
-            <!-- Inputs (T A R I) -->
             <div class="inputs-grid">
               <div class="input-field">
                 <label class="input-label" for="simT">Tinggi <span>T (High)</span></label>
-                <input type="number" id="simT" class="sim-input" value="68000" step="10" />
+                <input type="number" id="simT" class="sim-input" value="2680" step="1" />
               </div>
               <div class="input-field">
                 <label class="input-label" for="simA">Awal <span>A (Open)</span></label>
-                <input type="number" id="simA" class="sim-input" value="65000" step="10" />
+                <input type="number" id="simA" class="sim-input" value="2650" step="1" />
               </div>
               <div class="input-field">
                 <label class="input-label" for="simR">Rendah <span>R (Low)</span></label>
-                <input type="number" id="simR" class="sim-input" value="64800" step="10" />
+                <input type="number" id="simR" class="sim-input" value="2646" step="1" />
               </div>
               <div class="input-field">
                 <label class="input-label" for="simI">Inti <span>I (Close)</span></label>
-                <input type="number" id="simI" class="sim-input" value="67800" step="10" />
+                <input type="number" id="simI" class="sim-input" value="2676" step="1" />
               </div>
             </div>
 
-            <!-- Metrics Output (Atas, Neto, Bawah, Julat) -->
             <div class="metrics-grid">
               <div class="metric-card">
                 <span class="metric-label">Atas</span>
-                <span class="metric-val" id="valAtas">200</span>
+                <span class="metric-val" id="valAtas">4</span>
               </div>
               <div class="metric-card">
                 <span class="metric-label">Neto</span>
-                <span class="metric-val" id="valNeto">2800</span>
+                <span class="metric-val" id="valNeto">26</span>
               </div>
               <div class="metric-card">
                 <span class="metric-label">Bawah</span>
-                <span class="metric-val" id="valBawah">200</span>
+                <span class="metric-val" id="valBawah">4</span>
               </div>
               <div class="metric-card">
                 <span class="metric-label">Julat</span>
-                <span class="metric-val" id="valJulat">3200</span>
+                <span class="metric-val" id="valJulat">34</span>
               </div>
             </div>
 
-            <!-- Bias Banner -->
             <div class="bias-card bullish" id="biasCard">
-              <span id="biasText">🟢 BIAS NAIK / BULLISH (Inti ≥ Awal)</span>
+              <span id="biasText">BIAS NAIK / BULLISH</span>
             </div>
 
-            <!-- Identity Check -->
             <div class="identity-badge valid" id="identityBadge">
-              ✓ Identitas Valid (Julat = Atas + Neto + Bawah)
+              Identitas Valid: Atas + Neto + Bawah = Julat
             </div>
 
-            <!-- Visual SVG Candle -->
             <div class="candle-preview">
-              <svg class="candle-svg" id="candleSvg" viewBox="0 0 280 140"></svg>
+              <svg class="candle-svg" id="candleSvg" viewBox="0 0 280 148"></svg>
             </div>
           </div>
         </div>
@@ -351,26 +214,25 @@
   <!-- ==========================================
        GLOBAL SEARCH MODAL (CTRL + K)
        ========================================== -->
-  <div class="modal-overlay" id="searchModal">
+  <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-label="Pencarian Pustaka">
     <div class="search-modal">
       <div class="search-input-wrapper">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" class="search-input-field" id="searchInput" placeholder="Cari bab, konsep, formula, TARI..." autocomplete="off" />
-        <button type="button" class="copy-btn" id="closeSearchModal" style="padding:0.25rem 0.5rem">ESC</button>
+        <input type="text" class="search-input-field" id="searchInput" placeholder="Cari bab, istilah TARI, rumus, risiko…" autocomplete="off" />
+        <button type="button" class="copy-btn" id="closeSearchModal">ESC</button>
       </div>
       <div class="search-results" id="searchResults"></div>
       <div class="modal-footer">
-        <span>Tekan <kbd class="search-kbd">↑</kbd> <kbd class="search-kbd">↓</kbd> untuk memilih</span>
+        <span>Gunakan <kbd class="search-kbd">↑</kbd> <kbd class="search-kbd">↓</kbd> &amp; <kbd class="search-kbd">Enter</kbd></span>
         <span><kbd class="search-kbd">ESC</kbd> untuk menutup</span>
       </div>
     </div>
   </div>
 
-  <!-- Scripts -->
-  <script src="chapters.js"></script>
+  <script src="chapters-config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

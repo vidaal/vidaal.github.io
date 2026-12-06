@@ -5,3 +5,9 @@ baseurl: ""
 lang: id
 logo: /assets/vidaal-emblem.png
 markdown: kramdown
+
+defaults:
+  - scope:
+      path: "bk/content"
+    values:
+      layout: raw

@@ -1,50 +1,44 @@
 /**
- * TABRANIJ Documentation Application Engine
- * Handles SPA hash routing, 3-column state sync, search modal,
- * theme toggling, code preview, and live interactive TABRANIJ calculator.
+ * VIDAAL · Pustaka Metode GT (TABRANIJ) — Application Engine
+ * ---------------------------------------------------------------------------
+ * - Sidebar otomatis dibangun dari `chapters-config.js`
+ * - Konten dibaca langsung dari file Markdown murni (`bk/content/*.md`) atau
+ *   hasil kompilasi Jekyll (`bk/content/*.html` via _layouts/raw.html)
+ * - Mendukung pencarian global Ctrl+K, tombol Edit Bab di GitHub,
+ *   toggle tema Obsidian/Gading Hangat, dan Simulator TARI interaktif.
  */
 
 (function () {
   'use strict';
 
-  const STORE = window.TABRANIJ_CHAPTERS || {};
-  const CHAPTER_KEYS = [
-    'index',
-    '01-pengenalan',
-    '02-konsep-gt',
-    '03-parameter-tabranij',
-    '04-membaca-candle',
-    '05-bias-arah-struktur',
-    '06-multi-candle-timeframe',
-    '07-entry-exit',
-    '08-manajemen-risiko',
-    '09-contoh-kasus',
-    '10-tool-visualizer',
-    '11-checklist-harian',
-    '12-glosarium',
-    '13-nasihat-investasi',
-    '14-jurnal-trading',
-    '15-mengelola-keuntungan'
-  ];
+  const META = window.VIDAAL_BOOK_META || {};
+  const CHAPTERS = window.VIDAAL_BOOK_CHAPTERS || [];
+  const CHAPTER_MAP = {};
+  CHAPTERS.forEach(ch => { CHAPTER_MAP[ch.id] = ch; });
 
-  let currentChapterKey = 'index';
+  const BODY_CACHE = {};      // id -> rendered HTML
+  const PLAINTEXT_CACHE = {}; // id -> plain text for search
+
+  let currentChapterId = 'index';
   let activeCodeLang = 'javascript';
-  let activePanelTab = 'spec';
+  let searchSelectedIdx = 0;
 
-  // DOM Elements Cache
   const el = {
-    themeToggleBtn: document.getElementById('themeToggleBtn'),
     progressBar: document.getElementById('progressBar'),
     sidebar: document.getElementById('sidebar'),
+    sidebarNav: document.getElementById('sidebarNav'),
     codePanel: document.getElementById('codePanel'),
     drawerBackdrop: document.getElementById('drawerBackdrop'),
     mobileMenuBtn: document.getElementById('mobileMenuBtn'),
     mobileCodeBtn: document.getElementById('mobileCodeBtn'),
+    themeToggleBtn: document.getElementById('themeToggleBtn'),
+    editChapterBtn: document.getElementById('editChapterBtn'),
+    chapterBadge: document.getElementById('chapterBadge'),
     contentArea: document.getElementById('contentArea'),
     breadcrumbCategory: document.getElementById('breadcrumbCategory'),
     breadcrumbCurrent: document.getElementById('breadcrumbCurrent'),
     paginationContainer: document.getElementById('paginationContainer'),
-    // Code Panel Elements
+    // Right Panel
     tabBtnSpec: document.getElementById('tabBtnSpec'),
     tabBtnCode: document.getElementById('tabBtnCode'),
     tabBtnSim: document.getElementById('tabBtnSim'),
@@ -54,7 +48,7 @@
     specContent: document.getElementById('specContent'),
     codeContent: document.getElementById('codeContent'),
     copyCodeBtn: document.getElementById('copyCodeBtn'),
-    // Simulator Elements
+    // Simulator
     simT: document.getElementById('simT'),
     simA: document.getElementById('simA'),
     simR: document.getElementById('simR'),
@@ -67,7 +61,7 @@
     biasText: document.getElementById('biasText'),
     identityBadge: document.getElementById('identityBadge'),
     candleSvg: document.getElementById('candleSvg'),
-    // Search Modal Elements
+    // Search
     searchModal: document.getElementById('searchModal'),
     searchTrigger: document.getElementById('searchTrigger'),
     searchInput: document.getElementById('searchInput'),
@@ -76,34 +70,312 @@
   };
 
   /* ==========================================================================
-     THEME MANAGEMENT (DARK / LIGHT)
+     CLEAN BUILT-IN MARKDOWN RENDERER (Fallback when serving raw .md locally)
+     ========================================================================== */
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function formatInline(text) {
+    let s = text;
+    // Inline code first (protect content)
+    const codeTokens = [];
+    s = s.replace(/`([^`]+)`/g, (_, code) => {
+      const idx = codeTokens.length;
+      codeTokens.push(`<code>${escapeHtml(code)}</code>`);
+      return `\u0000CODE${idx}\u0000`;
+    });
+    // Links [label](url)
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+      const isExternal = /^https?:\/\//i.test(url);
+      const attrs = isExternal ? ' target="_blank" rel="noopener"' : '';
+      return `<a href="${url}"${attrs}>${label}</a>`;
+    });
+    // Bold & Italic
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    // Restore inline code
+    s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codeTokens[Number(i)]);
+    return s;
+  }
+
+  function renderMarkdown(md) {
+    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      if (!trimmed) { i++; continue; }
+
+      // Fenced code block
+      if (trimmed.startsWith('```')) {
+        const codeLines = [];
+        i++;
+        while (i < lines.length && !lines[i].trim().startsWith('```')) {
+          codeLines.push(lines[i]);
+          i++;
+        }
+        i++; // skip closing fence
+        out.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+        continue;
+      }
+
+      // Raw HTML block (e.g. <div class="tabranij-letters">)
+      if (/^<(div|p|table|section|details)\b/i.test(trimmed)) {
+        const block = [line];
+        if (!/<\/(div|p|table|section|details)>/i.test(trimmed)) {
+          i++;
+          while (i < lines.length && lines[i].trim() !== '') {
+            block.push(lines[i]);
+            i++;
+          }
+        }
+        out.push(block.join('\n'));
+        i++;
+        continue;
+      }
+
+      // Headings
+      const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+      if (hMatch) {
+        const lvl = hMatch[1].length;
+        out.push(`<h${lvl}>${formatInline(hMatch[2])}</h${lvl}>`);
+        i++;
+        continue;
+      }
+
+      // Horizontal rule
+      if (/^---+$/.test(trimmed)) {
+        out.push('<hr />');
+        i++;
+        continue;
+      }
+
+      // Blockquote
+      if (trimmed.startsWith('>')) {
+        const qLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('>')) {
+          qLines.push(lines[i].trim().replace(/^>\s?/, ''));
+          i++;
+        }
+        out.push(`<blockquote><p>${formatInline(qLines.join(' '))}</p></blockquote>`);
+        continue;
+      }
+
+      // GFM Table (ignores | inside backticks or escaped \|)
+      if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
+        const parseRow = (rowStr) => {
+          const inner = rowStr.trim().replace(/^\|/, '').replace(/\|$/, '');
+          const cells = [];
+          let cur = '';
+          let inCode = false;
+          for (let k = 0; k < inner.length; k++) {
+            const ch = inner[k];
+            if (ch === '\\' && inner[k + 1] === '|') {
+              cur += '|';
+              k++;
+            } else if (ch === '`') {
+              inCode = !inCode;
+              cur += ch;
+            } else if (ch === '|' && !inCode) {
+              cells.push(cur.trim());
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+          cells.push(cur.trim());
+          return cells;
+        };
+        const headers = parseRow(trimmed);
+        i += 2; // skip header & separator
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+          rows.push(parseRow(lines[i]));
+          i++;
+        }
+        const ths = headers.map(h => `<th>${formatInline(h)}</th>`).join('');
+        const trs = rows.map(r => `<tr>${r.map(c => `<td>${formatInline(c)}</td>`).join('')}</tr>`).join('');
+        out.push(`<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`);
+        continue;
+      }
+
+      // Unordered list
+      if (/^[-*]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+          items.push(`<li>${formatInline(lines[i].trim().replace(/^[-*]\s+/, ''))}</li>`);
+          i++;
+        }
+        out.push(`<ul>${items.join('')}</ul>`);
+        continue;
+      }
+
+      // Ordered list
+      if (/^\d+\.\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          items.push(`<li>${formatInline(lines[i].trim().replace(/^\d+\.\s+/, ''))}</li>`);
+          i++;
+        }
+        out.push(`<ol>${items.join('')}</ol>`);
+        continue;
+      }
+
+      // Paragraph (accumulate lines until blank or structural marker)
+      const pLines = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() !== '' &&
+        !/^(#{1,4}\s|```|>|\||[-*]\s|\d+\.\s|---+$|<div\b)/i.test(lines[i].trim())
+      ) {
+        pLines.push(lines[i].trim());
+        i++;
+      }
+      out.push(`<p>${formatInline(pLines.join('<br />'))}</p>`);
+    }
+
+    return out.join('\n');
+  }
+
+  /* ==========================================================================
+     DUAL CONTENT LOADER (Jekyll Pre-compiled .html OR Raw .md)
+     ========================================================================== */
+  async function fetchChapterHtml(chapter) {
+    if (BODY_CACHE[chapter.id]) return BODY_CACHE[chapter.id];
+
+    const fileBase = chapter.file || chapter.id;
+    let html = '';
+
+    // 1. Try raw Markdown first (works on local servers and raw static hosts)
+    try {
+      const mdRes = await fetch(`content/${fileBase}.md`, { cache: 'no-cache' });
+      if (mdRes.ok) {
+        const text = await mdRes.text();
+        if (text && !/^\s*<!DOCTYPE\s+html/i.test(text)) {
+          html = renderMarkdown(text);
+        }
+      }
+    } catch (_) {
+      // Fallback below
+    }
+
+    // 2. Fallback to Jekyll-compiled HTML fragment (GitHub Pages with _layouts/raw.html)
+    if (!html) {
+      try {
+        const htmlRes = await fetch(`content/${fileBase}.html`, { cache: 'no-cache' });
+        if (htmlRes.ok) {
+          const text = await htmlRes.text();
+          // Strip outer wrapper if ever present
+          const bodyMatch = text.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+          html = bodyMatch ? bodyMatch[1] : text;
+        }
+      } catch (_) {
+        // Offline file:// fallback below
+      }
+    }
+
+    if (!html) {
+      const editUrl = `${META.githubEditBase || ''}${fileBase}.md`;
+      html = `
+        <h1>${escapeHtml(chapter.title)}</h1>
+        <p>Konten bab ini tersimpan di <code>bk/content/${escapeHtml(fileBase)}.md</code>.</p>
+        <blockquote>Jika membuka langsung lewat <code>file://</code> di komputer lokal, jalankan server lokal ringan (misal <code>python -m http.server</code>) atau buka versi online di <a href="https://vidaal.github.io/bk/#${chapter.id}">vidaal.github.io/bk/</a>.</blockquote>
+        <p><a href="${editUrl}" target="_blank" rel="noopener">Buka &amp; edit file Markdown bab ini di GitHub →</a></p>
+      `;
+    }
+
+    BODY_CACHE[chapter.id] = html;
+    PLAINTEXT_CACHE[chapter.id] = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return html;
+  }
+
+  function preloadAllChaptersInBackground() {
+    if (window.location.protocol === 'file:') return;
+    setTimeout(() => {
+      CHAPTERS.forEach(ch => {
+        if (!BODY_CACHE[ch.id]) {
+          fetchChapterHtml(ch).catch(() => {});
+        }
+      });
+    }, 600);
+  }
+
+  /* ==========================================================================
+     BUILD SIDEBAR AUTOMATICALLY FROM chapters-config.js
+     ========================================================================== */
+  function buildSidebar() {
+    if (!el.sidebarNav) return;
+
+    const groups = [];
+    const groupMap = {};
+
+    CHAPTERS.forEach(ch => {
+      const cat = ch.category || 'Lainnya';
+      if (!groupMap[cat]) {
+        groupMap[cat] = { name: cat, items: [] };
+        groups.push(groupMap[cat]);
+      }
+      groupMap[cat].items.push(ch);
+    });
+
+    el.sidebarNav.innerHTML = groups.map(g => `
+      <div class="nav-group open">
+        <button type="button" class="nav-group-title">
+          <span>${escapeHtml(g.name)}</span>
+          <span class="chevron">▶</span>
+        </button>
+        <div class="nav-group-items">
+          ${g.items.map(ch => `
+            <a href="#${ch.id}" class="nav-link" data-chapter="${ch.id}">
+              <span>${escapeHtml(ch.title)}</span>
+              <span class="nav-link-num">${escapeHtml(ch.num)}</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    el.sidebarNav.querySelectorAll('.nav-group-title').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.closest('.nav-group');
+        if (group) group.classList.toggle('open');
+      });
+    });
+  }
+
+  /* ==========================================================================
+     THEME MANAGEMENT (DARK OBSIDIAN / WARM IVORY LIGHT)
      ========================================================================== */
   function initTheme() {
-    const savedTheme = localStorage.getItem('gt_theme');
-    const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (systemDark ? 'dark' : 'dark'); // default dark for developer aesthetic
-    setTheme(initialTheme);
+    const saved = localStorage.getItem('vidaal_bk_theme') || 'dark';
+    setTheme(saved);
 
     if (el.themeToggleBtn) {
       el.themeToggleBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = current === 'dark' ? 'light' : 'dark';
-        setTheme(next);
+        const curr = document.documentElement.getAttribute('data-theme') || 'dark';
+        setTheme(curr === 'dark' ? 'light' : 'dark');
       });
     }
   }
 
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('gt_theme', theme);
+    localStorage.setItem('vidaal_bk_theme', theme);
     if (el.themeToggleBtn) {
-      el.themeToggleBtn.innerHTML = theme === 'dark' ? '☀️ Terang' : '🌙 Gelap';
-      el.themeToggleBtn.setAttribute('title', `Beralih ke mode ${theme === 'dark' ? 'terang' : 'gelap'}`);
+      el.themeToggleBtn.textContent = theme === 'dark' ? 'Terang' : 'Gelap';
+      el.themeToggleBtn.setAttribute('title', `Beralih ke mode ${theme === 'dark' ? 'terang (gading)' : 'gelap (obsidian)'}`);
     }
   }
 
   /* ==========================================================================
-     DRAWER & RESPONSIVE CONTROLS
+     DRAWERS & RESPONSIVE CONTROLS
      ========================================================================== */
   function initDrawers() {
     if (el.mobileMenuBtn) {
@@ -123,32 +395,24 @@
     }
 
     if (el.drawerBackdrop) {
-      el.drawerBackdrop.addEventListener('click', () => {
-        el.sidebar.classList.remove('open');
-        el.codePanel.classList.remove('open');
-        updateBackdrop();
-      });
+      el.drawerBackdrop.addEventListener('click', closeDrawers);
     }
+  }
 
-    // Collapsible navigation groups in sidebar
-    document.querySelectorAll('.nav-group-title').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const group = btn.closest('.nav-group');
-        if (group) group.classList.toggle('open');
-      });
-    });
+  function closeDrawers() {
+    if (el.sidebar) el.sidebar.classList.remove('open');
+    if (el.codePanel) el.codePanel.classList.remove('open');
+    updateBackdrop();
   }
 
   function updateBackdrop() {
     const isOpen = (el.sidebar && el.sidebar.classList.contains('open')) ||
                    (el.codePanel && el.codePanel.classList.contains('open'));
-    if (el.drawerBackdrop) {
-      el.drawerBackdrop.classList.toggle('active', isOpen);
-    }
+    if (el.drawerBackdrop) el.drawerBackdrop.classList.toggle('active', isOpen);
   }
 
   /* ==========================================================================
-     ROUTING & CHAPTER RENDERING
+     ROUTER & CHAPTER RENDERING
      ========================================================================== */
   function initRouter() {
     window.addEventListener('hashchange', handleHash);
@@ -156,116 +420,83 @@
   }
 
   function handleHash() {
-    let rawHash = window.location.hash.replace(/^#\/?/, '').trim();
-    // Remove .html if someone passed #01-pengenalan.html
-    rawHash = rawHash.replace(/\.html$/, '');
-
-    if (!rawHash || !STORE[rawHash]) {
-      // Check if it's one of the chapter keys
-      rawHash = 'index';
-    }
-
-    loadChapter(rawHash);
+    let raw = window.location.hash.replace(/^#\/?/, '').replace(/\.html$/, '').trim();
+    if (!raw || !CHAPTER_MAP[raw]) raw = 'index';
+    loadChapter(raw);
   }
 
-  function loadChapter(key) {
-    const data = STORE[key];
-    if (!data) return;
+  async function loadChapter(id) {
+    const ch = CHAPTER_MAP[id];
+    if (!ch) return;
 
-    currentChapterKey = key;
+    currentChapterId = id;
 
-    // 1. Update Breadcrumbs
-    if (el.breadcrumbCategory) el.breadcrumbCategory.textContent = data.category || 'Dokumentasi';
-    if (el.breadcrumbCurrent) el.breadcrumbCurrent.textContent = data.title || 'Ringkasan';
+    if (el.breadcrumbCategory) el.breadcrumbCategory.textContent = ch.category;
+    if (el.breadcrumbCurrent) el.breadcrumbCurrent.textContent = ch.title;
+    if (el.chapterBadge) el.chapterBadge.textContent = ch.badge || 'METODE GT · VIDAAL';
+    document.title = `${ch.title} — Vidaal · Pustaka Metode GT`;
 
-    // 2. Render Main Body
-    if (el.contentArea) {
-      let bodyHtml = data.body || '';
-
-      // Fallback if body not yet set
-      if (!bodyHtml) {
-        bodyHtml = `
-          <div class="chapter-badge">${data.badge || 'TABRANIJ'}</div>
-          <h1>${data.title}</h1>
-          <p>Materi sedang disiapkan untuk bab ini.</p>
-        `;
-      }
-
-      el.contentArea.innerHTML = bodyHtml;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (el.editChapterBtn && META.githubEditBase) {
+      el.editChapterBtn.href = `${META.githubEditBase}${ch.file}.md`;
     }
 
-    // 3. Update Sidebar Active Links
+    // Active link highlight
     document.querySelectorAll('.nav-link').forEach(link => {
-      const targetKey = link.getAttribute('data-chapter');
-      if (targetKey === key) {
-        link.classList.add('active');
-        // Ensure parent group is expanded
-        const parentGroup = link.closest('.nav-group');
-        if (parentGroup) parentGroup.classList.add('open');
-      } else {
-        link.classList.remove('active');
+      const match = link.getAttribute('data-chapter') === id;
+      link.classList.toggle('active', match);
+      if (match) {
+        const grp = link.closest('.nav-group');
+        if (grp) grp.classList.add('open');
       }
     });
 
-    // 4. Update Prev / Next Pagination Cards
-    renderPagination(key);
+    renderPagination(id);
+    updateRightPanel(ch);
+    closeDrawers();
 
-    // 5. Update Right Column Code & Spec
-    updateRightPanel(key);
-
-    // Close drawers on mobile after navigation
-    if (el.sidebar) el.sidebar.classList.remove('open');
-    if (el.codePanel) el.codePanel.classList.remove('open');
-    updateBackdrop();
+    if (el.contentArea) {
+      el.contentArea.innerHTML = '<p class="loading-note">Memuat materi…</p>';
+      const html = await fetchChapterHtml(ch);
+      if (currentChapterId === id) {
+        el.contentArea.innerHTML = html;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
   }
 
-  function renderPagination(currentKey) {
+  function renderPagination(currentId) {
     if (!el.paginationContainer) return;
+    const idx = CHAPTERS.findIndex(c => c.id === currentId);
+    const prev = idx > 0 ? CHAPTERS[idx - 1] : null;
+    const next = idx >= 0 && idx < CHAPTERS.length - 1 ? CHAPTERS[idx + 1] : null;
 
-    const idx = CHAPTER_KEYS.indexOf(currentKey);
-    const prevKey = idx > 0 ? CHAPTER_KEYS[idx - 1] : null;
-    const nextKey = idx < CHAPTER_KEYS.length - 1 ? CHAPTER_KEYS[idx + 1] : null;
-
-    let html = '';
-
-    if (prevKey && STORE[prevKey]) {
-      const p = STORE[prevKey];
-      html += `
-        <a href="#${prevKey}" class="pagination-card prev">
-          <span class="pagination-label">← Bab Sebelumnya</span>
-          <span class="pagination-title">${p.title}</span>
+    el.paginationContainer.innerHTML = `
+      ${prev ? `
+        <a href="#${prev.id}" class="pagination-card prev">
+          <span class="pagination-label">← Sebelumnya</span>
+          <span class="pagination-title">${escapeHtml(prev.title)}</span>
         </a>
-      `;
-    } else {
-      html += `<div></div>`;
-    }
-
-    if (nextKey && STORE[nextKey]) {
-      const n = STORE[nextKey];
-      html += `
-        <a href="#${nextKey}" class="pagination-card next">
-          <span class="pagination-label">Bab Selanjutnya →</span>
-          <span class="pagination-title">${n.title}</span>
+      ` : '<div></div>'}
+      ${next ? `
+        <a href="#${next.id}" class="pagination-card next">
+          <span class="pagination-label">Selanjutnya →</span>
+          <span class="pagination-title">${escapeHtml(next.title)}</span>
         </a>
-      `;
-    }
-
-    el.paginationContainer.innerHTML = html;
+      ` : '<div></div>'}
+    `;
   }
 
   /* ==========================================================================
-     RIGHT COLUMN: CODE & SPEC PANEL
+     RIGHT PANEL (SPEC, CODE, SIMULATOR)
      ========================================================================== */
   function initRightPanel() {
-    // Tabs switching
     const tabs = [
-      { btn: el.tabBtnSpec, pane: el.paneSpec, name: 'spec' },
-      { btn: el.tabBtnCode, pane: el.paneCode, name: 'code' },
-      { btn: el.tabBtnSim, pane: el.paneSim, name: 'sim' }
+      { btn: el.tabBtnSpec, pane: el.paneSpec },
+      { btn: el.tabBtnCode, pane: el.paneCode },
+      { btn: el.tabBtnSim,  pane: el.paneSim }
     ];
 
-    tabs.forEach(({ btn, pane, name }) => {
+    tabs.forEach(({ btn, pane }) => {
       if (!btn) return;
       btn.addEventListener('click', () => {
         tabs.forEach(t => {
@@ -274,11 +505,9 @@
         });
         btn.classList.add('active');
         if (pane) pane.classList.add('active');
-        activePanelTab = name;
       });
     });
 
-    // Language pills in Code Tab
     document.querySelectorAll('.lang-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('.lang-pill').forEach(p => p.classList.remove('active'));
@@ -288,204 +517,165 @@
       });
     });
 
-    // Copy Code Button
     if (el.copyCodeBtn) {
       el.copyCodeBtn.addEventListener('click', () => {
         const text = el.codeContent ? el.codeContent.textContent : '';
-        if (text) {
-          navigator.clipboard.writeText(text).then(() => {
-            const orig = el.copyCodeBtn.innerHTML;
-            el.copyCodeBtn.innerHTML = '✓ Tersalin!';
-            el.copyCodeBtn.style.color = '#34d399';
-            setTimeout(() => {
-              el.copyCodeBtn.innerHTML = orig;
-              el.copyCodeBtn.style.color = '';
-            }, 2000);
-          });
-        }
+        if (!text || !navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(() => {
+          el.copyCodeBtn.textContent = 'Tersalin';
+          el.copyCodeBtn.style.color = '#34D399';
+          setTimeout(() => {
+            el.copyCodeBtn.textContent = 'Salin';
+            el.copyCodeBtn.style.color = '';
+          }, 1800);
+        });
       });
     }
   }
 
-  function updateRightPanel(key) {
-    const data = STORE[key];
-    if (!data) return;
-
-    // 1. Render Spec Tab
+  function updateRightPanel(ch) {
     if (el.specContent) {
-      let specHtml = '';
-      const spec = data.spec || {};
-
-      specHtml += `
+      const s = ch.spec || {};
+      let html = `
         <div class="spec-box">
-          <div class="spec-title">📌 Fokus Materi</div>
-          <div style="font-weight: 700; color: #f8fafc; font-size: 0.95rem; margin-bottom: 0.25rem;">${data.title}</div>
-          <div class="spec-desc">${spec.fokus || spec.prinsip || spec.aturan_bias || spec.model || 'Kerangka kerja analitis Metode GT TABRANIJ.'}</div>
+          <div class="spec-title">Fokus Materi</div>
+          <div class="spec-heading">${escapeHtml(ch.title)}</div>
+          <div class="spec-desc">${escapeHtml(s.fokus || 'Kerangka kerja analitis Metode GT TABRANIJ.')}</div>
         </div>
       `;
 
-      if (spec.identitas || spec.akronim) {
-        specHtml += `
+      if (s.identitas) {
+        html += `
           <div class="spec-box">
-            <div class="spec-title">📐 Identitas Kunci</div>
-            <code class="spec-formula">${spec.identitas || spec.akronim || 'Julat = Atas + Neto + Bawah'}</code>
-            <div class="spec-desc">Verifikasi konsistensi matematis wajib sebelum eksekusi order.</div>
+            <div class="spec-title">Rumus &amp; Kunci</div>
+            <code class="spec-formula">${escapeHtml(s.identitas)}</code>
           </div>
         `;
       }
 
-      if (spec.titik_tari) {
-        specHtml += `
+      if (s.sl_formula || s.tp_formula) {
+        html += `
           <div class="spec-box">
-            <div class="spec-title">🎯 Titik TARI & Rentang</div>
-            <div style="display:flex; flex-direction:column; gap:0.35rem; font-size: 0.8rem; font-family: var(--font-mono); color: #cbd5e1;">
-              <div>• T: Tinggi (Puncak Atas)</div>
-              <div>• A: Awal (Harga Pembukaan)</div>
-              <div>• R: Rendah (Dasar Bawah)</div>
-              <div>• I: Inti (Harga Penutupan/Kini)</div>
+            <div class="spec-title">Aturan Order &amp; Buffer</div>
+            ${s.sl_formula ? `<code class="spec-formula">${escapeHtml(s.sl_formula)}</code>` : ''}
+            ${s.tp_formula ? `<code class="spec-formula">${escapeHtml(s.tp_formula)}</code>` : ''}
+          </div>
+        `;
+      }
+
+      if (s.titik_tari) {
+        html += `
+          <div class="spec-box">
+            <div class="spec-title">Empat Titik TARI</div>
+            <div class="spec-list">
+              <div>• T : Tinggi (High)</div>
+              <div>• A : Awal (Open)</div>
+              <div>• R : Rendah (Low)</div>
+              <div>• I : Inti (Close / Live)</div>
             </div>
           </div>
         `;
       }
 
-      if (spec.sl_formula || spec.tp_formula) {
-        specHtml += `
-          <div class="spec-box">
-            <div class="spec-title">⚡ Aturan Order & Buffer</div>
-            <code class="spec-formula">${spec.sl_formula || ''}</code>
-            <code class="spec-formula">${spec.tp_formula || ''}</code>
-          </div>
-        `;
-      }
-
-      specHtml += `
+      html += `
         <div class="spec-box" style="margin-bottom:0">
-          <div class="spec-title">💡 Panduan Cepat</div>
+          <div class="spec-title">Edit Mandiri</div>
           <div class="spec-desc">
-            Beralih ke tab <strong>Kode</strong> untuk implementasi fungsi otomatis, atau tab <strong>Simulator</strong> untuk menguji lilin harga interaktif.
+            Isi bab ini berada di <code>bk/content/${escapeHtml(ch.file)}.md</code>. Gunakan tombol <strong>✎ Edit Bab</strong> di kanan atas untuk menyunting langsung lewat GitHub.
           </div>
         </div>
       `;
 
-      el.specContent.innerHTML = specHtml;
+      el.specContent.innerHTML = html;
     }
 
-    // 2. Render Code Tab
     renderActiveCode();
   }
 
   function renderActiveCode() {
     if (!el.codeContent) return;
-    const data = STORE[currentChapterKey] || {};
-    let snippet = data[activeCodeLang];
-
-    if (!snippet) {
-      // fallback to javascript or index
-      snippet = data.javascript || STORE.index.javascript || '// Snippet sedang disiapkan';
-    }
-
+    const ch = CHAPTER_MAP[currentChapterId] || CHAPTERS[0] || {};
+    const snippet = ch[activeCodeLang] || ch.javascript || '// Belum ada contoh kode untuk bab ini.';
     el.codeContent.textContent = snippet;
   }
 
   /* ==========================================================================
-     LIVE TABRANIJ CALCULATOR & CANDLE VISUALIZER
+     LIVE INTERACTIVE TARI SIMULATOR
      ========================================================================== */
   function initSimulator() {
-    // Preset buttons
     const presets = {
-      bullish: { T: 68000, A: 65000, R: 64800, I: 67800 },
-      bearish: { T: 68200, A: 67500, R: 64000, I: 64200 },
-      hammer: { T: 66200, A: 65800, R: 63000, I: 66000 },
-      doji: { T: 66500, A: 65000, R: 63500, I: 65020 },
-      star: { T: 68500, A: 65000, R: 64800, I: 65200 }
+      bullish: { T: 2680, A: 2650, R: 2646, I: 2676 },
+      bearish: { T: 2682, A: 2675, R: 2640, I: 2643 },
+      hammer:  { T: 2664, A: 2658, R: 2630, I: 2661 },
+      doji:    { T: 2665, A: 2650, R: 2635, I: 2651 },
+      star:    { T: 2686, A: 2650, R: 2648, I: 2652 }
     };
 
     document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const pKey = btn.getAttribute('data-preset');
-        if (presets[pKey]) {
-          const p = presets[pKey];
-          if (el.simT) el.simT.value = p.T;
-          if (el.simA) el.simA.value = p.A;
-          if (el.simR) el.simR.value = p.R;
-          if (el.simI) el.simI.value = p.I;
-          recalculateSim();
-        }
+        const p = presets[btn.getAttribute('data-preset')];
+        if (!p) return;
+        el.simT.value = p.T;
+        el.simA.value = p.A;
+        el.simR.value = p.R;
+        el.simI.value = p.I;
+        recalculateSim();
       });
     });
 
-    [el.simT, el.simA, el.simR, el.simI].forEach(input => {
-      if (input) {
-        input.addEventListener('input', recalculateSim);
-      }
+    [el.simT, el.simA, el.simR, el.simI].forEach(inp => {
+      if (inp) inp.addEventListener('input', recalculateSim);
     });
 
-    // Run initial calculation
     recalculateSim();
   }
 
   function recalculateSim() {
-    const T = parseFloat(el.simT ? el.simT.value : 0) || 0;
-    const A = parseFloat(el.simA ? el.simA.value : 0) || 0;
-    const R = parseFloat(el.simR ? el.simR.value : 0) || 0;
-    const I = parseFloat(el.simI ? el.simI.value : 0) || 0;
+    const T = parseFloat(el.simT?.value) || 0;
+    const A = parseFloat(el.simA?.value) || 0;
+    const R = parseFloat(el.simR?.value) || 0;
+    const I = parseFloat(el.simI?.value) || 0;
 
-    // TABRANIJ Formulas
-    const atas = Math.max(0, +(T - Math.max(A, I)).toFixed(2));
+    const atas  = Math.max(0, +(T - Math.max(A, I)).toFixed(2));
     const bawah = Math.max(0, +(Math.min(A, I) - R).toFixed(2));
-    const neto = +(Math.abs(I - A)).toFixed(2);
+    const neto  = +(Math.abs(I - A)).toFixed(2);
     const julat = Math.max(0, +(T - R).toFixed(2));
 
     const isBullish = I >= A;
-    const sumParts = +(atas + neto + bawah).toFixed(2);
-    const isValid = Math.abs(julat - sumParts) < 0.05;
+    const isValid = julat > 0 && T >= Math.max(A, I) && R <= Math.min(A, I) && Math.abs(julat - (atas + neto + bawah)) < 0.05;
 
-    // Display numbers
-    if (el.valAtas) el.valAtas.textContent = atas;
-    if (el.valNeto) el.valNeto.textContent = neto;
+    if (el.valAtas)  el.valAtas.textContent  = atas;
+    if (el.valNeto)  el.valNeto.textContent  = neto;
     if (el.valBawah) el.valBawah.textContent = bawah;
     if (el.valJulat) el.valJulat.textContent = julat;
 
-    // Display Bias Card
     if (el.biasCard && el.biasText) {
-      if (isBullish) {
-        el.biasCard.className = 'bias-card bullish';
-        el.biasText.innerHTML = `🟢 BIAS NAIK / BULLISH (Inti ${I} ≥ Awal ${A})`;
-      } else {
-        el.biasCard.className = 'bias-card bearish';
-        el.biasText.innerHTML = `🔴 BIAS TURUN / BEARISH (Inti ${I} < Awal ${A})`;
-      }
+      el.biasCard.className = `bias-card ${isBullish ? 'bullish' : 'bearish'}`;
+      el.biasText.textContent = isBullish
+        ? `BIAS NAIK / BULLISH (Inti ${I} ≥ Awal ${A})`
+        : `BIAS TURUN / BEARISH (Inti ${I} < Awal ${A})`;
     }
 
-    // Display Identity Check
     if (el.identityBadge) {
-      if (isValid) {
-        el.identityBadge.className = 'identity-badge valid';
-        el.identityBadge.innerHTML = `✓ Identitas Sesuai: ${atas} + ${neto} + ${bawah} = ${julat}`;
-      } else {
-        el.identityBadge.className = 'identity-badge';
-        el.identityBadge.innerHTML = `⚠️ Periksa Titik: T harus tertinggi & R harus terendah`;
-      }
+      el.identityBadge.className = isValid ? 'identity-badge valid' : 'identity-badge';
+      el.identityBadge.textContent = isValid
+        ? `✓ Valid: ${atas} + ${neto} + ${bawah} = ${julat}`
+        : 'Periksa Titik: T harus tertinggi & R harus terendah';
     }
 
-    // Render SVG Candle
-    renderCandleSvg(T, A, R, I, atas, neto, bawah, julat, isBullish);
+    renderCandleSvg(T, A, R, I, julat, isBullish);
   }
 
-  function renderCandleSvg(T, A, R, I, atas, neto, bawah, julat, isBullish) {
+  function renderCandleSvg(T, A, R, I, julat, isBullish) {
     if (!el.candleSvg) return;
-
     if (julat <= 0) {
-      el.candleSvg.innerHTML = '<text x="140" y="70" fill="#64748b" text-anchor="middle" font-size="12">Nilai T harus lebih besar dari R</text>';
+      el.candleSvg.innerHTML = '<text x="140" y="76" fill="#71717A" text-anchor="middle" font-size="11.5" font-family="sans-serif">Nilai Tinggi (T) harus lebih besar dari Rendah (R)</text>';
       return;
     }
 
-    const svgH = 140;
-    const svgW = 280;
-    const padY = 18;
-    const availH = svgH - (padY * 2);
-
-    // Scale price to Y position
+    const svgH = 148;
+    const padY = 20;
+    const availH = svgH - padY * 2;
     const getY = (val) => padY + availH * (1 - (val - R) / julat);
 
     const yT = getY(T);
@@ -495,34 +685,29 @@
 
     const bodyTop = Math.min(yA, yI);
     const bodyBottom = Math.max(yA, yI);
-    const bodyHeight = Math.max(4, bodyBottom - bodyTop);
+    const bodyH = Math.max(4, bodyBottom - bodyTop);
 
-    const candleColor = isBullish ? '#34d399' : '#f43f5e';
-    const wickColor = isBullish ? '#10b981' : '#e11d48';
+    const fillColor = isBullish ? 'rgba(52, 211, 153, 0.85)' : 'rgba(251, 113, 133, 0.85)';
+    const strokeColor = isBullish ? '#34D399' : '#FB7185';
 
     el.candleSvg.innerHTML = `
-      <!-- Center High-Low Wick -->
-      <line x1="140" y1="${yT}" x2="140" y2="${yR}" stroke="${wickColor}" stroke-width="2.5" stroke-linecap="round" />
-
-      <!-- Candle Body -->
-      <rect x="110" y="${bodyTop}" width="60" height="${bodyHeight}" rx="4"
-            fill="${candleColor}" stroke="${wickColor}" stroke-width="1.5" />
-
-      <!-- Level Labels -->
-      <text x="80" y="${yT + 4}" fill="#60a5fa" font-size="10" font-weight="700" text-anchor="end" font-family="monospace">T: ${T}</text>
-      <text x="200" y="${bodyTop + 4}" fill="#f8fafc" font-size="10" font-weight="600" font-family="monospace">Atas: ${Math.max(A, I)}</text>
-      <text x="200" y="${bodyBottom + 12}" fill="#94a3b8" font-size="10" font-weight="600" font-family="monospace">Bawah: ${Math.min(A, I)}</text>
-      <text x="80" y="${yR + 4}" fill="#f87171" font-size="10" font-weight="700" text-anchor="end" font-family="monospace">R: ${R}</text>
+      <line x1="140" y1="${yT}" x2="140" y2="${yR}" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+      <rect x="114" y="${bodyTop}" width="52" height="${bodyH}" rx="4" fill="${fillColor}" stroke="${strokeColor}" stroke-width="1.4" />
+      <text x="98" y="${yT + 4}" fill="#E5C76B" font-size="10" font-weight="600" text-anchor="end" font-family="monospace">T: ${T}</text>
+      <text x="182" y="${bodyTop + 4}" fill="#F4F4F5" font-size="10" font-family="monospace">Atas: ${Math.max(A, I)}</text>
+      <text x="182" y="${Math.min(svgH - 6, bodyBottom + 10)}" fill="#A1A1AA" font-size="10" font-family="monospace">Bawah: ${Math.min(A, I)}</text>
+      <text x="98" y="${yR + 4}" fill="#A1A1AA" font-size="10" font-weight="600" text-anchor="end" font-family="monospace">R: ${R}</text>
     `;
   }
 
   /* ==========================================================================
-     GLOBAL SEARCH MODAL (CTRL + K / CMD + K)
+     GLOBAL FULL-TEXT SEARCH (CTRL + K)
      ========================================================================== */
   function initSearch() {
     function openModal() {
       if (!el.searchModal) return;
       el.searchModal.classList.add('open');
+      searchSelectedIdx = 0;
       if (el.searchInput) {
         el.searchInput.value = '';
         el.searchInput.focus();
@@ -531,96 +716,92 @@
     }
 
     function closeModal() {
-      if (!el.searchModal) return;
-      el.searchModal.classList.remove('open');
+      if (el.searchModal) el.searchModal.classList.remove('open');
     }
 
-    // Keyboard Shortcuts (Ctrl+K or Cmd+K)
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openModal();
-      } else if (e.key === 'Escape') {
+        return;
+      }
+      if (!el.searchModal?.classList.contains('open')) return;
+
+      const items = el.searchResults.querySelectorAll('.search-result-item');
+      if (e.key === 'Escape') {
         closeModal();
+      } else if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        searchSelectedIdx = (searchSelectedIdx + 1) % items.length;
+        highlightSearchItem(items);
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        searchSelectedIdx = (searchSelectedIdx - 1 + items.length) % items.length;
+        highlightSearchItem(items);
+      } else if (e.key === 'Enter' && items[searchSelectedIdx]) {
+        e.preventDefault();
+        items[searchSelectedIdx].click();
       }
     });
 
-    if (el.searchTrigger) {
-      el.searchTrigger.addEventListener('click', openModal);
-    }
-
-    if (el.closeSearchModal) {
-      el.closeSearchModal.addEventListener('click', closeModal);
-    }
-
+    if (el.searchTrigger) el.searchTrigger.addEventListener('click', openModal);
+    if (el.closeSearchModal) el.closeSearchModal.addEventListener('click', closeModal);
     if (el.searchModal) {
       el.searchModal.addEventListener('click', (e) => {
         if (e.target === el.searchModal) closeModal();
       });
     }
-
     if (el.searchInput) {
       el.searchInput.addEventListener('input', (e) => {
+        searchSelectedIdx = 0;
         renderSearchResults(e.target.value.trim());
       });
     }
   }
 
+  function highlightSearchItem(items) {
+    items.forEach((item, i) => item.classList.toggle('selected', i === searchSelectedIdx));
+    if (items[searchSelectedIdx]) {
+      items[searchSelectedIdx].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
   function renderSearchResults(query) {
     if (!el.searchResults) return;
-
     const q = query.toLowerCase();
-    const results = [];
+    const matches = [];
 
-    CHAPTER_KEYS.forEach(k => {
-      const data = STORE[k];
-      if (!data) return;
+    CHAPTERS.forEach(ch => {
+      const plain = PLAINTEXT_CACHE[ch.id] || '';
+      const specText = JSON.stringify(ch.spec || '');
+      const hayTitle = `${ch.title} ${ch.category} ${ch.badge}`.toLowerCase();
+      const hayBody = `${plain} ${specText}`.toLowerCase();
 
-      const titleMatch = (data.title || '').toLowerCase().includes(q);
-      const catMatch = (data.category || '').toLowerCase().includes(q);
-      const bodyMatch = (data.body || '').toLowerCase().includes(q);
-
-      if (!q || titleMatch || catMatch || bodyMatch) {
-        let snippet = '';
-        if (q && bodyMatch) {
-          // Extract short preview around keyword
-          const plainText = data.body.replace(/<[^>]+>/g, ' ');
-          const idx = plainText.toLowerCase().indexOf(q);
-          const start = Math.max(0, idx - 40);
-          const end = Math.min(plainText.length, idx + 80);
-          snippet = '…' + plainText.substring(start, end).trim() + '…';
-        } else {
-          snippet = data.badge || data.category || 'Metode GT TABRANIJ';
+      if (!q || hayTitle.includes(q) || hayBody.includes(q)) {
+        let snippet = ch.spec?.fokus || ch.badge;
+        if (q && plain.toLowerCase().includes(q)) {
+          const idx = plain.toLowerCase().indexOf(q);
+          const start = Math.max(0, idx - 36);
+          const end = Math.min(plain.length, idx + 84);
+          snippet = '…' + plain.substring(start, end).trim() + '…';
         }
-
-        results.push({
-          key: k,
-          title: data.title,
-          category: data.category,
-          badge: data.badge,
-          snippet: snippet
-        });
+        matches.push({ ch, snippet });
       }
     });
 
-    if (results.length === 0) {
-      el.searchResults.innerHTML = `
-        <div style="padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
-          Tidak ada hasil untuk "<strong>${query}</strong>". Coba kata kunci seperti <em>TARI</em>, <em>Julat</em>, atau <em>Risiko</em>.
-        </div>
-      `;
+    if (!matches.length) {
+      el.searchResults.innerHTML = `<div style="padding:1.8rem;text-align:center;color:#71717A;font-size:0.9rem;">Tidak ada hasil untuk "<strong>${escapeHtml(query)}</strong>". Coba kata kunci <em>TARI</em>, <em>Julat</em>, atau <em>Risiko</em>.</div>`;
       return;
     }
 
-    el.searchResults.innerHTML = results.slice(0, 8).map(r => `
-      <a href="#${r.key}" class="search-result-item" data-search-target="${r.key}">
-        <div class="result-badge">${r.category} · ${r.badge}</div>
-        <div class="result-title">${r.title}</div>
-        <div class="result-snippet">${r.snippet}</div>
+    el.searchResults.innerHTML = matches.slice(0, 10).map((m, i) => `
+      <a href="#${m.ch.id}" class="search-result-item${i === 0 ? ' selected' : ''}">
+        <div class="result-badge">${escapeHtml(m.ch.category)} · ${escapeHtml(m.ch.num)}</div>
+        <div class="result-title">${escapeHtml(m.ch.title)}</div>
+        <div class="result-snippet">${escapeHtml(m.snippet)}</div>
       </a>
     `).join('');
 
-    // Attach click handlers to close modal upon selection
     el.searchResults.querySelectorAll('.search-result-item').forEach(item => {
       item.addEventListener('click', () => {
         if (el.searchModal) el.searchModal.classList.remove('open');
@@ -629,15 +810,14 @@
   }
 
   /* ==========================================================================
-     READING PROGRESS SCROLLER
+     SCROLL PROGRESS BAR
      ========================================================================== */
   function initProgressBar() {
     window.addEventListener('scroll', () => {
       if (!el.progressBar) return;
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-      el.progressBar.style.width = scrolled + '%';
+      const top = document.documentElement.scrollTop || document.body.scrollTop;
+      const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      el.progressBar.style.width = (max > 0 ? (top / max) * 100 : 0) + '%';
     });
   }
 
@@ -645,6 +825,7 @@
      BOOTSTRAP
      ========================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
+    buildSidebar();
     initTheme();
     initDrawers();
     initRightPanel();
@@ -652,6 +833,6 @@
     initSearch();
     initProgressBar();
     initRouter();
+    preloadAllChaptersInBackground();
   });
-
 })();
