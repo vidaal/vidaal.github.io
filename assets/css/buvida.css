@@ -71,9 +71,11 @@ body {
 }
 
 .buvida-brand img {
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   display: block;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
 }
 
 .buvida-brand-text {

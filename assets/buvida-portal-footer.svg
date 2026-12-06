@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" width="1200" height="144" role="img" aria-label="Bu Vida — Persiapan perang adalah agar tetap damai atau mencari kemenangan.">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 172" width="1200" height="172" role="img" aria-label="Bu Vida — Melahirkan sistem yang tangguh, menjaga kehidupan tetap damai, sejahtera, dan bahagia.">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09090B"/>
@@ -10,8 +10,19 @@
       <stop offset="50%" stop-color="#E5C76B" stop-opacity="0.8"/>
       <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="wingLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="wingRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="frameClip">
-      <rect x="1" y="1" width="1198" height="142" rx="16"/>
+      <rect x="1" y="1" width="1198" height="170" rx="16"/>
+    </clipPath>
+    <clipPath id="miniEmblem">
+      <circle cx="0" cy="0" r="22"/>
     </clipPath>
   </defs>
 
@@ -21,22 +32,28 @@
   </style>
 
   <g clip-path="url(#frameClip)">
-    <rect x="0" y="0" width="1200" height="144" fill="url(#bg)"/>
+    <rect x="0" y="0" width="1200" height="172" fill="url(#bg)"/>
     <rect x="420" y="1" width="360" height="1.5" fill="url(#goldFade)"/>
 
-    <g transform="translate(600, 34)">
-      <path d="M -14 3 A 15 15 0 0 0 14 3" fill="none" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round"/>
-      <circle cx="0" cy="-1" r="2.8" fill="#F3E2B3"/>
+    <line x1="488" y1="44" x2="566" y2="44" stroke="url(#wingLeft)" stroke-width="1"/>
+    <line x1="634" y1="44" x2="712" y2="44" stroke="url(#wingRight)" stroke-width="1"/>
+    <g transform="translate(600, 44)">
+      <circle cx="0" cy="0" r="22.5" fill="#FAF6EE"/>
+      <g clip-path="url(#miniEmblem)">
+        <image href="data:image/jpeg;base64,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" x="-22.5" y="-22.5" width="45" height="45" preserveAspectRatio="xMidYMid slice"/>
+      </g>
+      <circle cx="0" cy="0" r="22.5" fill="none" stroke="#D4AF37" stroke-width="1.4"/>
+      <circle cx="0" cy="0" r="26" fill="none" stroke="#D4AF37" stroke-width="0.7" stroke-opacity="0.5"/>
     </g>
 
-    <text x="600" y="77" text-anchor="middle" class="serif" font-style="italic" font-size="18.5" fill="#F5F5F4" letter-spacing="0.4">
+    <text x="600" y="106" text-anchor="middle" class="serif" font-style="italic" font-size="18.5" fill="#F5F5F4" letter-spacing="0.4">
       “Melahirkan sistem yang tangguh, menjaga kehidupan tetap damai, sejahtera, dan bahagia.”
     </text>
 
-    <text x="600" y="111" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" letter-spacing="3.2" fill="#8A8A94">
+    <text x="600" y="139" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" letter-spacing="3.2" fill="#8A8A94">
       BUVIDA.GITHUB.IO  ·  IBU KEHIDUPAN  ·  MESIN KEUANGAN MASA DEPAN
     </text>
   </g>
 
-  <rect x="1" y="1" width="1198" height="142" rx="16" fill="none" stroke="#242428" stroke-width="1.2"/>
+  <rect x="1" y="1" width="1198" height="170" rx="16" fill="none" stroke="#242428" stroke-width="1.2"/>
 </svg>
