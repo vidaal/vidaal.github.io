@@ -1,4 +1,4 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 172" width="1200" height="172" role="img" aria-label="Bu Vida — Melahirkan sistem yang tangguh, menjaga kehidupan tetap damai, sejahtera, dan bahagia.">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 172" width="1200" height="172" role="img" aria-label="Vidaal — Membangun sistem yang tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia.">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09090B"/>
@@ -47,11 +47,11 @@
     </g>
 
     <text x="600" y="106" text-anchor="middle" class="serif" font-style="italic" font-size="18.5" fill="#F5F5F4" letter-spacing="0.4">
-      “Melahirkan sistem yang tangguh, menjaga kehidupan tetap damai, sejahtera, dan bahagia.”
+      “Membangun sistem yang tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia.”
     </text>
 
     <text x="600" y="139" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" letter-spacing="3.2" fill="#8A8A94">
-      BUVIDA.GITHUB.IO  ·  IBU KEHIDUPAN  ·  MESIN KEUANGAN MASA DEPAN
+      VIDAAL.GITHUB.IO  ·  KEHIDUPAN YANG BERNILAI  ·  MESIN KEUANGAN MASA DEPAN
     </text>
   </g>
 

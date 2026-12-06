@@ -1,7 +1,7 @@
-title: "Bu Vida — Ibu Kehidupan"
-description: "Bu Vida adalah startup mesin keuangan masa depan. Melahirkan dan menjaga kehidupan agar tetap damai, sejahtera, dan bahagia."
-url: "https://buvida.github.io"
+title: "Vidaal — Kehidupan yang Bernilai"
+description: "Vidaal adalah startup mesin keuangan masa depan yang membangun sistem tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia."
+url: "https://vidaal.github.io"
 baseurl: ""
 lang: id
-logo: /assets/buvida-emblem.png
+logo: /assets/vidaal-emblem.png
 markdown: kramdown
