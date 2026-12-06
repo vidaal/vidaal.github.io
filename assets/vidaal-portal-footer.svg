@@ -1,9 +1,9 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 172" width="1200" height="172" role="img" aria-label="Vidaal — Membangun sistem yang tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia.">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090B"/>
-      <stop offset="50%" stop-color="#101013"/>
-      <stop offset="100%" stop-color="#09090B"/>
+      <stop offset="0%" stop-color="#051115"/>
+      <stop offset="50%" stop-color="#081a20"/>
+      <stop offset="100%" stop-color="#051115"/>
     </linearGradient>
     <linearGradient id="goldFade" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#D4AF37" stop-opacity="0"/>
@@ -55,5 +55,6 @@
     </text>
   </g>
 
-  <rect x="1" y="1" width="1198" height="170" rx="16" fill="none" stroke="#242428" stroke-width="1.2"/>
+  <rect x="1" y="1" width="1198" height="170" rx="16" fill="none" stroke="#183d47" stroke-width="1.2"/>
 </svg>
+

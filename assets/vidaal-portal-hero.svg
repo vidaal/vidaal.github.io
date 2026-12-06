@@ -1,14 +1,14 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Vidaal Portal — Gerbang Web &amp; Arsitektur Mesin Keuangan Masa Depan">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090B"/>
-      <stop offset="55%" stop-color="#0F0F12"/>
-      <stop offset="100%" stop-color="#0B0B0D"/>
+      <stop offset="0%" stop-color="#07161b"/>
+      <stop offset="55%" stop-color="#061419"/>
+      <stop offset="100%" stop-color="#030b0e"/>
     </linearGradient>
-    <radialGradient id="warmAura" cx="82.5%" cy="47%" r="36%">
+    <radialGradient id="tealAura" cx="18%" cy="0%" r="48%"><stop offset="0%" stop-color="#14b8a6" stop-opacity="0.16"/><stop offset="100%" stop-color="#040d10" stop-opacity="0"/></radialGradient><radialGradient id="warmAura" cx="82.5%" cy="47%" r="36%">
       <stop offset="0%" stop-color="#E5C76B" stop-opacity="0.22"/>
       <stop offset="48%" stop-color="#D4AF37" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#07161b" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#FAFAFA"/>
@@ -46,10 +46,10 @@
 
   <g clip-path="url(#frameClip)">
     <rect x="0" y="0" width="1200" height="340" fill="url(#bg)"/>
-    <rect x="0" y="0" width="1200" height="340" fill="url(#warmAura)"/>
+    <rect x="0" y="0" width="1200" height="340" fill="url(#tealAura)"/><rect x="0" y="0" width="1200" height="340" fill="url(#warmAura)"/>
 
-    <line x1="790" y1="36" x2="790" y2="304" stroke="#27272A" stroke-width="1" stroke-opacity="0.45"/>
-    <line x1="88" y1="268" x2="730" y2="268" stroke="#27272A" stroke-width="1" stroke-opacity="0.5"/>
+    <line x1="790" y1="36" x2="790" y2="304" stroke="#163740" stroke-width="1" stroke-opacity="0.45"/>
+    <line x1="88" y1="268" x2="730" y2="268" stroke="#163740" stroke-width="1" stroke-opacity="0.5"/>
     <path d="M 28 24 L 28 40 M 20 32 L 36 32" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.35"/>
     <path d="M 1172 300 L 1172 316 M 1164 308 L 1180 308" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.35"/>
     <rect x="56" y="1" width="340" height="1.5" fill="url(#goldTopAccent)"/>
@@ -104,5 +104,6 @@
     </text>
   </g>
 
-  <rect x="1" y="1" width="1198" height="338" rx="16" fill="none" stroke="#242428" stroke-width="1.2"/>
+  <rect x="1" y="1" width="1198" height="338" rx="16" fill="none" stroke="#183d47" stroke-width="1.2"/>
 </svg>
+

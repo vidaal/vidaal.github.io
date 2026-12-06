@@ -5,37 +5,37 @@
    ========================================================================== */
 
 :root {
-  /* Dark Theme (Default — identical to vidaal.github.io) */
-  --bg: #09090B;
-  --bg-sidebar: #0B0B0E;
-  --bg-elevated: #0F0F12;
-  --bg-card: #121216;
-  --bg-hover: rgba(255, 255, 255, 0.03);
-  --bg-panel: #070709;
-  --bg-input: #111115;
+  /* Dark Theme (Default — synchronized with vidaal.github.io & kartu/) */
+  --bg: #040d10;
+  --bg-sidebar: rgba(6, 20, 25, 0.88);
+  --bg-elevated: rgba(11, 31, 38, 0.72);
+  --bg-card: rgba(14, 38, 46, 0.84);
+  --bg-hover: rgba(94, 234, 212, 0.055);
+  --bg-panel: rgba(4, 13, 16, 0.92);
+  --bg-input: #07161b;
 
-  --border: #242428;
-  --border-subtle: #1B1B20;
-  --border-gold: rgba(212, 175, 55, 0.34);
+  --border: rgba(94, 234, 212, 0.18);
+  --border-subtle: rgba(94, 234, 212, 0.1);
+  --border-gold: rgba(212, 175, 55, 0.38);
 
-  --text: #F4F4F5;
-  --text-body: #D4D4D8;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
+  --text: #F4F8F9;
+  --text-body: #D2E1E6;
+  --text-secondary: #94B0B8;
+  --text-muted: #6C8993;
 
   --gold: #D4AF37;
   --gold-soft: #E5C76B;
-  --gold-dim: rgba(212, 175, 55, 0.12);
-  --gold-border: rgba(212, 175, 55, 0.28);
+  --gold-dim: rgba(212, 175, 55, 0.14);
+  --gold-border: rgba(212, 175, 55, 0.32);
 
   --bullish: #34D399;
-  --bullish-dim: rgba(52, 211, 153, 0.12);
+  --bullish-dim: rgba(52, 211, 153, 0.13);
   --bearish: #FB7185;
-  --bearish-dim: rgba(251, 113, 133, 0.12);
+  --bearish-dim: rgba(251, 113, 133, 0.13);
 
-  --code-bg: #0E0E12;
-  --code-border: #202026;
-  --code-text: #E4E4E7;
+  --code-bg: rgba(5, 16, 21, 0.92);
+  --code-border: rgba(94, 234, 212, 0.18);
+  --code-text: #E2EEF1;
 
   --sidebar-w: 278px;
   --panel-w: 416px;
@@ -57,8 +57,8 @@
   --bg-elevated: #FFFDF8;
   --bg-card: #FFFDF8;
   --bg-hover: rgba(166, 130, 50, 0.07);
-  --bg-panel: #0B0B0E; /* Right code/simulator panel remains rich obsidian for high readability */
-  --bg-input: #141418;
+  --bg-panel: #040d10; /* Right code/simulator panel remains deep emerald-teal for high readability */
+  --bg-input: #07161b;
 
   --border: #E4DAC4;
   --border-subtle: #EDE5D4;
@@ -74,9 +74,9 @@
   --gold-dim: rgba(166, 130, 50, 0.11);
   --gold-border: rgba(166, 130, 50, 0.32);
 
-  --code-bg: #141418;
-  --code-border: #26262C;
-  --code-text: #F4F4F5;
+  --code-bg: #07161b;
+  --code-border: rgba(94, 234, 212, 0.2);
+  --code-text: #F4F8F9;
 }
 
 *, *::before, *::after {
@@ -96,13 +96,21 @@ html {
 body {
   font-family: var(--font-sans);
   background:
-    radial-gradient(ellipse 70% 380px at 50% -100px, rgba(212, 175, 55, 0.055), transparent 72%),
-    var(--bg);
+    radial-gradient(circle at 20% 0%, rgba(20, 184, 166, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #07161b 0%, #040d10 60%, #020709 100%);
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.72;
   min-height: 100vh;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse 70% 380px at 50% -100px, rgba(166, 130, 50, 0.08), transparent 72%),
+    var(--bg);
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -393,9 +401,9 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: rgba(9, 9, 11, 0.84);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(6, 20, 25, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -768,13 +776,15 @@ body {
    ========================================================================== */
 .code-panel {
   background: var(--bg-panel);
-  border-left: 1px solid #1E1E24;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-left: 1px solid rgba(94, 234, 212, 0.14);
   height: 100vh;
   position: sticky;
   top: 0;
   display: flex;
   flex-direction: column;
-  color: #E4E4E7;
+  color: #E2EEF1;
   z-index: 40;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -782,7 +792,7 @@ body {
 .panel-header {
   height: var(--header-h);
   padding: 0 16px;
-  border-bottom: 1px solid #1B1B20;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.12);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -820,9 +830,9 @@ body {
 .copy-btn {
   padding: 5px 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid #27272A;
-  background: #121216;
-  color: #A1A1AA;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  background: rgba(11, 31, 38, 0.8);
+  color: #94B0B8;
   font-family: var(--font-sans);
   font-size: 11.5px;
   cursor: pointer;
@@ -850,8 +860,8 @@ body {
 
 /* Spec Cards */
 .spec-box {
-  background: #101014;
-  border: 1px solid #222228;
+  background: rgba(11, 31, 38, 0.72);
+  border: 1px solid rgba(94, 234, 212, 0.16);
   border-radius: var(--radius-md);
   padding: 14px;
   margin-bottom: 12px;
@@ -863,29 +873,29 @@ body {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #D4AF37;
+  color: #E5C76B;
   margin-bottom: 8px;
 }
 
 .spec-heading {
   font-family: var(--font-serif);
   font-size: 1rem;
-  color: #F5F5F4;
+  color: #F4F8F9;
   margin-bottom: 4px;
 }
 
 .spec-desc {
   font-size: 12.5px;
   line-height: 1.58;
-  color: #A1A1AA;
+  color: #94B0B8;
 }
 
 .spec-desc code {
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: #E5C76B;
-  background: #18181D;
-  border: 1px solid #27272F;
+  background: rgba(5, 16, 21, 0.9);
+  border: 1px solid rgba(94, 234, 212, 0.18);
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -895,8 +905,8 @@ body {
   margin: 6px 0;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
-  background: #09090B;
-  border: 1px solid #24242A;
+  background: rgba(4, 13, 16, 0.92);
+  border: 1px solid rgba(94, 234, 212, 0.18);
   font-family: var(--font-mono);
   font-size: 12px;
   color: #E5C76B;
@@ -922,9 +932,9 @@ body {
 .lang-pill {
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid #27272A;
-  background: #101014;
-  color: #8A8A94;
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  background: rgba(11, 31, 38, 0.72);
+  color: #94B0B8;
   font-family: var(--font-mono);
   font-size: 11px;
   cursor: pointer;
@@ -934,26 +944,26 @@ body {
 .lang-pill.active {
   color: #E5C76B;
   border-color: rgba(212, 175, 55, 0.45);
-  background: rgba(212, 175, 55, 0.12);
+  background: rgba(212, 175, 55, 0.14);
 }
 
 .code-container {
-  background: #0B0B0E;
-  border: 1px solid #222228;
+  background: rgba(5, 16, 21, 0.94);
+  border: 1px solid rgba(94, 234, 212, 0.16);
   border-radius: var(--radius-md);
   padding: 14px;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.65;
-  color: #E4E4E7;
+  color: #E2EEF1;
   white-space: pre;
 }
 
 /* Simulator Tab */
 .simulator-box {
-  background: #101014;
-  border: 1px solid #222228;
+  background: rgba(11, 31, 38, 0.72);
+  border: 1px solid rgba(94, 234, 212, 0.16);
   border-radius: var(--radius-md);
   padding: 15px;
 }
@@ -963,7 +973,7 @@ body {
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: #D4AF37;
+  color: #5EEAD4;
   margin-bottom: 12px;
 }
 
@@ -977,9 +987,9 @@ body {
 .preset-btn {
   padding: 5px 9px;
   border-radius: 999px;
-  border: 1px solid #27272A;
-  background: #0B0B0E;
-  color: #A1A1AA;
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  background: rgba(5, 16, 21, 0.85);
+  color: #94B0B8;
   font-family: var(--font-sans);
   font-size: 11.5px;
   cursor: pointer;
@@ -989,7 +999,7 @@ body {
 .preset-btn:hover {
   border-color: rgba(212, 175, 55, 0.45);
   color: #E5C76B;
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(212, 175, 55, 0.12);
 }
 
 .inputs-grid {
@@ -1008,14 +1018,14 @@ body {
 .input-label {
   font-size: 11px;
   font-weight: 600;
-  color: #D4D4D8;
+  color: #D2E1E6;
   display: flex;
   justify-content: space-between;
 }
 
 .input-label span {
   font-family: var(--font-mono);
-  color: #71717A;
+  color: #6C8993;
   font-weight: 400;
 }
 
@@ -1023,9 +1033,9 @@ body {
   width: 100%;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid #27272A;
-  background: #09090B;
-  color: #F4F4F5;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  background: rgba(4, 13, 16, 0.92);
+  color: #F4F8F9;
   font-family: var(--font-mono);
   font-size: 13px;
   outline: none;
@@ -1044,8 +1054,8 @@ body {
 }
 
 .metric-card {
-  background: #09090B;
-  border: 1px solid #222228;
+  background: rgba(4, 13, 16, 0.92);
+  border: 1px solid rgba(94, 234, 212, 0.16);
   border-radius: var(--radius-sm);
   padding: 8px 6px;
   text-align: center;
@@ -1109,8 +1119,8 @@ body {
 }
 
 .candle-preview {
-  background: #09090B;
-  border: 1px solid #222228;
+  background: rgba(4, 13, 16, 0.92);
+  border: 1px solid rgba(94, 234, 212, 0.16);
   border-radius: var(--radius-sm);
   padding: 10px;
 }
@@ -1143,12 +1153,12 @@ body {
 .search-modal {
   width: 100%;
   max-width: 580px;
-  background: #101014;
-  border: 1px solid #2A2A32;
+  background: #07161b;
+  border: 1px solid rgba(94, 234, 212, 0.22);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  color: #F4F4F5;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  color: #F4F8F9;
 }
 
 .search-input-wrapper {
@@ -1156,8 +1166,8 @@ body {
   align-items: center;
   gap: 10px;
   padding: 14px 16px;
-  border-bottom: 1px solid #222228;
-  color: #8A8A94;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.14);
+  color: #94B0B8;
 }
 
 .search-input-field {
