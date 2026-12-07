@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migor Vidaal — Distributor & Grosir Minyak Goreng Terpercaya</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Toast Notification Container (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. HEADER & NAVIGASI -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <!-- Custom SVG Tetesan Minyak Emas -->
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            <path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5" stroke="#fef3c7" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Migor <span class="text-amber-600">Vidaal</span></span>
+                        <span class="block text-[11px] font-medium text-slate-500 -mt-1">Grosir & Distributor Resmi</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-semibold text-slate-700 hover:text-amber-600 transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-semibold text-slate-700 hover:text-amber-600 transition-colors">Tentang Kami</a>
+                    <a href="#produk" class="text-sm font-semibold text-slate-700 hover:text-amber-600 transition-colors">Produk</a>
+                    <a href="#keunggulan" class="text-sm font-semibold text-slate-700 hover:text-amber-600 transition-colors">Keunggulan</a>
+                    <a href="#kalkulator" class="text-sm font-semibold text-slate-700 hover:text-amber-600 transition-colors">Kalkulator Grosir</a>
+                    <a href="#kontak" class="text-sm font-semibold text-slate-700 hover:text-amber-600 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Cart Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" aria-label="Buka Keranjang Belanja" class="relative p-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 transition-all flex items-center gap-2">
+                        <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline text-sm font-semibold">Keranjang</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-amber-600 rounded-full">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden p-3 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700">Beranda</a>
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700">Tentang Kami</a>
+            <a href="#produk" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700">Produk</a>
+            <a href="#keunggulan" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700">Keunggulan</a>
+            <a href="#kalkulator" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700">Kalkulator Grosir</a>
+            <a href="#kontak" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-700">Kontak</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-amber-50/90 via-white to-slate-50 pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Decorative Background Blobs -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/4 w-80 h-80 bg-yellow-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/80 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        Suplai Langsung Pabrik • Harga Tangan Pertama
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+                        Suplai Minyak Goreng <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-yellow-600">Jernih & Berkualitas</span> untuk Rumah & Usaha
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Melayani pembelian eceran maupun partai besar (grosir). Tersedia lengkap kemasan <strong>Pouch Refill</strong>, <strong>Botol</strong>, hingga <strong>Jerigen 5L & 18L</strong> untuk kebutuhan rumah tangga, warung sembako, katering, dan restoran.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#produk" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-base shadow-lg shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 text-center">
+                            Pesan Sekarang
+                        </a>
+                        <a href="#kalkulator" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border-2 border-amber-200 font-bold text-base transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                            Cek Harga Grosir
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-10 mt-10 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">Sawit Pilihan & BPOM</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-amber-600">Seloso Wage</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">Berdiri 8 Des 2026</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">24 Jam</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">Pengiriman Cepat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase (Custom SVG Illustration Card) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 rounded-3xl p-8 shadow-2xl shadow-amber-500/25 text-white overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-56 h-56 bg-white/10 rounded-full blur-xl"></div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold">Stok Gudang Ready</span>
+                                <h2 class="text-2xl font-bold mt-2">Paket Usaha & Rumah Tangga</h2>
+                            </div>
+                            <span class="bg-white text-amber-700 font-extrabold text-xs px-3 py-1.5 rounded-xl shadow">HALAL MUI</span>
+                        </div>
+
+                        <!-- Vector Illustration of Oil Packaging Trio -->
+                        <div class="my-6 flex justify-center items-end gap-4 py-4 bg-white/15 backdrop-blur-md rounded-2xl border border-white/25 px-4">
+                            <!-- Pouch SVG -->
+                            <div class="text-center">
+                                <svg class="w-20 h-28 mx-auto drop-shadow-md" viewBox="0 0 80 110" fill="none">
+                                    <path d="M18 15 L62 15 L68 98 C68 102 64 105 60 105 L20 105 C16 105 12 102 12 98 Z" fill="#FDE047" stroke="#FEF9C3" stroke-width="2"/>
+                                    <path d="M18 15 L62 15 L63 24 L17 24 Z" fill="#F59E0B"/>
+                                    <circle cx="40" cy="60" r="16" fill="#FFFFFF" fill-opacity="0.9"/>
+                                    <path d="M40 50 C40 50 47 58 47 63 A7 7 0 0 1 33 63 C33 58 40 50 40 50 Z" fill="#D97706"/>
+                                </svg>
+                                <span class="text-xs font-bold block mt-1">Pouch 2L</span>
+                            </div>
+                            <!-- Jerigen SVG -->
+                            <div class="text-center">
+                                <svg class="w-24 h-32 mx-auto drop-shadow-lg" viewBox="0 0 100 120" fill="none">
+                                    <rect x="35" y="6" width="22" height="10" rx="2" fill="#B45309"/>
+                                    <path d="M22 20 L65 20 L82 35 L82 106 C82 111 78 114 73 114 L22 114 C17 114 14 111 14 106 L14 28 C14 23 17 20 22 20 Z" fill="#FBBF24" stroke="#FEF3C7" stroke-width="2.5"/>
+                                    <rect x="58" y="28" width="14" height="22" rx="6" fill="#D97706"/>
+                                    <rect x="24" y="60" width="48" height="32" rx="6" fill="#FFFFFF" fill-opacity="0.92"/>
+                                    <text x="48" y="75" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold">18 LITER</text>
+                                    <text x="48" y="86" text-anchor="middle" fill="#78350F" font-size="7" font-weight="600">JERIGEN UMKM</text>
+                                </svg>
+                                <span class="text-xs font-bold block mt-1">Jerigen 18L</span>
+                            </div>
+                            <!-- Botol SVG -->
+                            <div class="text-center">
+                                <svg class="w-16 h-28 mx-auto drop-shadow-md" viewBox="0 0 64 110" fill="none">
+                                    <rect x="25" y="6" width="14" height="8" rx="2" fill="#D97706"/>
+                                    <path d="M26 14 L38 14 L46 32 L46 98 C46 102 43 105 39 105 L25 105 C21 105 18 102 18 98 L18 32 Z" fill="#FEF08A" stroke="#FFFFFF" stroke-width="2"/>
+                                    <rect x="19" y="52" width="26" height="26" rx="3" fill="#F59E0B"/>
+                                    <text x="32" y="68" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="bold">1L</text>
+                                </svg>
+                                <span class="text-xs font-bold block mt-1">Botol 1L</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-sm bg-amber-900/30 rounded-xl p-3.5">
+                            <span>Diskon Grosir hingga <strong>7%</strong></span>
+                            <a href="#kalkulator" class="underline font-bold hover:text-amber-200">Hitung Sekarang →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 SEJARAH & AWAL BERDIRI (TENTANG KAMI) -->
+    <section id="tentang" class="py-20 bg-amber-50/40 border-y border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl shadow-amber-900/5 border border-amber-100 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Kolom Kiri: Tonggak Tanggal & Filosofi -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-12 -top-12 w-48 h-48 bg-amber-500/15 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="relative">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-6">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                Tonggak Awal Usaha
+                            </span>
+                            <p class="text-amber-400 font-bold text-sm uppercase tracking-widest mb-1">Diresmikan Pada</p>
+                            <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">Seloso Wage</h3>
+                            <p class="text-xl sm:text-2xl font-bold text-amber-300 mb-6">8 Desember 2026</p>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Dipilih sebagai hari pijakan pertama lahirnya <strong>Migor Vidaal</strong>—memadukan keteguhan niat, ketekunan kerja, serta harapan membawa keberkahan bagi setiap dapur dan mitra usaha yang kami layani.
+                            </p>
+                        </div>
+
+                        <div class="relative mt-8 pt-6 border-t border-white/15 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                </svg>
+                            </div>
+                            <div class="text-xs text-slate-300">
+                                <span class="block font-bold text-white">Komitmen Sejak Hari Pertama</span>
+                                <span>Jujur Takaran • Jernih Kualitas • Tepat Pengiriman</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Kisah Perjalanan -->
+                    <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+                        <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Tentang Kami & Awal Berdiri</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 mb-5">
+                            Langkah Awal <span class="text-amber-600">Migor Vidaal</span> Membangun Distribusi Pangan Terpercaya
+                        </h2>
+                        <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                            <p>
+                                Usaha distribusi dan grosir minyak goreng <strong>Migor Vidaal</strong> resmi berdiri pada hari <strong>Seloso Wage, 8 Desember 2026</strong>. Berangkat dari semangat untuk menghadirkan pasokan minyak goreng yang jernih, higienis, dan stabil harganya, kami memulai langkah dari gudang utama kami untuk menjawab kebutuhan harian masyarakat.
+                            </p>
+                            <p>
+                                Dalam tradisi penanggalan Jawa, <em>Seloso Wage</em> dimaknai sebagai momentum keteguhan langkah, kerendahan hati dalam melayani, serta keuletan dalam menjaga amanah. Nilai inilah yang menjadi fondasi <strong>Migor Vidaal</strong> dalam menjalin kemitraan jangka panjang dengan ibu rumah tangga, pemilik warung sembako, pedagang gorengan, hingga pelaku usaha katering dan restoran.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-100">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Amanah & Transparan</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Kemasan tersegel resmi dengan takaran akurat dan harga grosir terbuka.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm">Tumbuh Bersama UMKM</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Mendukung kelancaran usaha kuliner lokal dengan suplai rutin tanpa putus.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KATALOG PRODUK -->
+    <section id="produk" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Katalog Lengkap</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Pilihan Kemasan Minyak Goreng</h2>
+                <p class="text-slate-600">Pilih kemasan sesuai kebutuhan Anda. Tersedia satuan (pcs/jerigen) maupun kartonan (dus) dengan harga grosir spesial.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="category-filters">
+                <button onclick="filterProducts('all')" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 text-white shadow-md shadow-amber-500/20 transition-all">
+                    Semua Produk
+                </button>
+                <button onclick="filterProducts('pouch')" data-filter="pouch" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition-all">
+                    Kemasan Pouch
+                </button>
+                <button onclick="filterProducts('botol')" data-filter="botol" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition-all">
+                    Kemasan Botol
+                </button>
+                <button onclick="filterProducts('jerigen')" data-filter="jerigen" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition-all">
+                    Jerigen / Curah UMKM
+                </button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Produk di-render melalui JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KALKULATOR ESTIMASI GROSIR -->
+    <section id="kalkulator" class="py-20 bg-gradient-to-b from-amber-50/70 to-amber-100/40 border-y border-amber-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-700 font-bold text-sm uppercase tracking-wider">Simulasi Belanja Partai Besar</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Kalkulator Estimasi Grosir</h2>
+                <p class="text-slate-600">Hitung otomatis kebutuhan stok warung, katering, atau restoran Anda lengkap dengan potongan diskon bertingkat.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-amber-100 p-6 sm:p-10 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Input Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <label for="calc-product" class="block text-sm font-bold text-slate-700 mb-2">1. Pilih Jenis Kemasan Grosir</label>
+                            <select id="calc-product" onchange="calculateWholesale()" class="w-full rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:ring-0 p-3.5 text-slate-800 font-semibold bg-slate-50">
+                                <option value="pouch1" data-price="186000" data-liters="12" data-unit="Dus (Isi 12 x 1L)">Migor Vidaal Pouch 1L — 1 Dus (Isi 12 Pouch / 12L)</option>
+                                <option value="pouch2" data-price="183000" data-liters="12" data-unit="Dus (Isi 6 x 2L)" selected>Migor Vidaal Pouch 2L — 1 Dus (Isi 6 Pouch / 12L)</option>
+                                <option value="botol1" data-price="198000" data-liters="12" data-unit="Dus (Isi 12 x 1L)">Migor Vidaal Botol 1L — 1 Dus (Isi 12 Botol / 12L)</option>
+                                <option value="botol2" data-price="192000" data-liters="12" data-unit="Dus (Isi 6 x 2L)">Migor Vidaal Botol 2L — 1 Dus (Isi 6 Botol / 12L)</option>
+                                <option value="jerigen5" data-price="310000" data-liters="20" data-unit="Dus (Isi 4 x 5L)">Migor Vidaal Jerigen 5L — 1 Dus (Isi 4 Jerigen / 20L)</option>
+                                <option value="jerigen18" data-price="265000" data-liters="18" data-unit="Jerigen (18L)">Migor Vidaal Jerigen Besar 18L — Satuan Jerigen (18L)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="calc-qty" class="text-sm font-bold text-slate-700">2. Jumlah Pembelian (Dus / Jerigen)</label>
+                                <span id="calc-qty-badge" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-extrabold text-sm">15 Dus</span>
+                            </div>
+                            <input type="range" id="calc-qty-slider" min="1" max="100" value="15" oninput="syncCalcQty(this.value)" class="w-full h-2.5 bg-amber-200 rounded-lg appearance-none cursor-pointer accent-amber-600 mb-3">
+                            <div class="flex items-center gap-3">
+                                <input type="number" id="calc-qty" min="1" max="1000" value="15" oninput="syncCalcSlider(this.value)" class="w-32 rounded-xl border-2 border-slate-200 focus:border-amber-500 p-2.5 text-center font-bold text-slate-900">
+                                <span class="text-sm text-slate-500">Ketik langsung atau geser slider (1 - 100+ unit)</span>
+                            </div>
+                        </div>
+
+                        <!-- Tier Discount Legend -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Skema Diskon Grosir Otomatis:</p>
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                <div id="tier-0" class="p-2.5 rounded-xl border bg-white border-slate-200">
+                                    <span class="block font-bold text-slate-700">1 – 10 Unit</span>
+                                    <span class="text-slate-500">Harga Normal (0%)</span>
+                                </div>
+                                <div id="tier-1" class="p-2.5 rounded-xl border bg-amber-50 border-amber-400">
+                                    <span class="block font-bold text-amber-800">11 – 50 Unit</span>
+                                    <span class="text-amber-700 font-semibold">Diskon 3%</span>
+                                </div>
+                                <div id="tier-2" class="p-2.5 rounded-xl border bg-white border-slate-200">
+                                    <span class="block font-bold text-slate-700">&gt; 50 Unit</span>
+                                    <span class="text-emerald-600 font-semibold">Diskon 7%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Card -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-5">
+                            <span class="text-sm text-slate-300 font-medium">Ringkasan Estimasi</span>
+                            <span id="calc-discount-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-950">Diskon 3% Aktif</span>
+                        </div>
+
+                        <div class="space-y-3 text-sm mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Total Volume Minyak:</span>
+                                <span id="calc-total-liters" class="font-bold text-amber-400">180 Liter</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Harga Normal:</span>
+                                <span id="calc-subtotal" class="font-medium line-through text-slate-400">Rp 2.745.000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Total Hemat Diskon:</span>
+                                <span id="calc-savings" class="font-bold text-emerald-400">- Rp 82.350</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Estimasi Harga / Liter:</span>
+                                <span id="calc-per-liter" class="font-semibold text-white">Rp 14.792 / L</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-700 pt-4 mb-6">
+                            <span class="block text-xs text-slate-400 mb-1">Total Estimasi Pembayaran</span>
+                            <span id="calc-final-total" class="text-3xl font-extrabold text-amber-400 tracking-tight">Rp 2.662.650</span>
+                        </div>
+
+                        <button onclick="addWholesaleToCart()" class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Masukkan Paket ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KEUNGGULAN BISNIS -->
+    <section id="keunggulan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Mengapa Memilih Migor Vidaal?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Standar Kualitas & Pelayanan Terbaik</h2>
+                <p class="text-slate-600">Kami berkomitmen menjaga kelancaran dapur rumah tangga maupun operasional bisnis kuliner Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">2x Proses Penyaringan</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Minyak berwarna kuning keemasan jernih, tidak mudah menghitam, dan menghasilkan gorengan lebih renyah.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Stok Gudang Selalu Aman</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Kapasitas penyimpanan besar menjamin ketersediaan pasokan sepanjang tahun, termasuk saat hari raya.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Pengiriman Armada Sendiri</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Gratis ongkir untuk pembelian grosir dalam kota. Pesanan dikirim di hari yang sama sebelum pukul 15.00 WIB.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Harga Tangan Pertama</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Langsung dari jalur distribusi utama pabrik sehingga margin keuntungan mitra toko & warung tetap maksimal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.5 LOKASI GUDANG & PETA INTERAKTIF -->
+    <section id="lokasi" class="py-20 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-600 font-bold text-sm uppercase tracking-wider">Kunjungi Langsung</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Lokasi Gudang & Toko Migor Vidaal</h2>
+                <p class="text-slate-600">Melayani pengambilan langsung di lokasi (pickup) maupun pengiriman armada ke seluruh area sekitar.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-amber-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Info Lokasi -->
+                <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-amber-50/60 to-white">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-4">
+                            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Titik Lokasi Resmi
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mb-3">Gudang Utama & Toko</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Area Resto Deny Seafood & Gudang Distribusi Migor Vidaal<br>
+                            Koordinat: <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-700">-7.592204, 112.1269209</span>
+                        </p>
+
+                        <div class="space-y-3 text-sm text-slate-700 border-t border-slate-200/80 pt-5 mb-8">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <div>
+                                    <span class="font-bold block text-slate-900">Jam Bongkar Muat & Pickup:</span>
+                                    <span>Senin – Sabtu, 07.30 – 17.00 WIB</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                                <div>
+                                    <span class="font-bold block text-slate-900">Konfirmasi Kedatangan (WA):</span>
+                                    <span>+62 899-9587-888</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/place/Resto+Deny+Seafood/@-7.592204,112.124346,17z/data=!3m1!4b1!4m6!3m5!1s0x2e78472fcb0a7911:0x74b7de9c455a881c!8m2!3d-7.592204!4d112.1269209!16s%2Fg%2F11tn_cd813?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Buka di Google Maps
+                    </a>
+                </div>
+
+                <!-- Interactive Google Maps Embed -->
+                <div class="lg:col-span-7 min-h-[340px] lg:min-h-[420px] bg-slate-200 relative">
+                    <iframe
+                        title="Peta Lokasi Gudang & Toko Migor Vidaal"
+                        src="https://maps.google.com/maps?q=-7.592204,112.1269209&hl=id&z=17&output=embed"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER & KONTAK -->
+    <footer id="kontak" class="bg-slate-900 text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Col 1: Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-white">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Migor <span class="text-amber-500">Vidaal</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Distributor resmi minyak goreng kemasan & curah higienis yang berdiri sejak <strong>Seloso Wage, 8 Desember 2026</strong>. Mitra terpercaya rumah tangga, pedagang pasar, dan pelaku UMKM kuliner.
+                    </p>
+                </div>
+
+                <!-- Col 2: Alamat Gudang -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Alamat Gudang & Toko</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                        Area Resto Deny Seafood & Gudang Distribusi Migor Vidaal<br>
+                        Koordinat: -7.592204, 112.1269209
+                    </p>
+                    <a href="https://www.google.com/maps/place/Resto+Deny+Seafood/@-7.592204,112.124346,17z/data=!3m1!4b1!4m6!3m5!1s0x2e78472fcb0a7911:0x74b7de9c455a881c!8m2!3d-7.592204!4d112.1269209!16s%2Fg%2F11tn_cd813?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 underline">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Buka di Google Maps →
+                    </a>
+                </div>
+
+                <!-- Col 3: Jam Operasional -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Jam Operasional</h4>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li class="flex justify-between"><span>Senin – Jumat:</span> <span class="text-white font-medium">07.30 – 17.00 WIB</span></li>
+                        <li class="flex justify-between"><span>Sabtu:</span> <span class="text-white font-medium">07.30 – 15.00 WIB</span></li>
+                        <li class="flex justify-between"><span>Minggu / Libur:</span> <span class="text-amber-400 font-medium">Order Online WA</span></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Kontak -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Hubungi Kami</h4>
+                    <ul class="text-sm text-slate-400 space-y-2.5">
+                        <li>WhatsApp Admin: <a href="https://wa.me/628999587888" target="_blank" class="text-amber-400 font-semibold hover:underline">+62 899-9587-888</a></li>
+                        <li>Telepon / WA: <a href="tel:+628999587888" class="text-white hover:text-amber-400">+628999587888</a></li>
+                        <li>Email: <span class="text-white">order@migorvidaal.co.id</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Migor Vidaal Distributor Minyak Goreng (Berdiri Seloso Wage, 8 Desember 2026). Hak Cipta Dilindungi.</p>
+                <p>Harga dapat berubah sewaktu-waktu mengikuti kebijakan HET & pasar CPO.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6. SLIDE-OVER CART DRAWER & CHECKOUT WHATSAPP -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-amber-50/60">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <h3 class="text-lg font-extrabold text-slate-900">Keranjang Belanja</h3>
+            </div>
+            <button onclick="toggleCart()" aria-label="Tutup Keranjang" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Item keranjang dirender dinamis -->
+        </div>
+
+        <!-- Checkout Form & WhatsApp Action -->
+        <div class="border-t border-slate-200 p-6 bg-slate-50 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal Produk</span>
+                    <span id="cart-subtotal" class="font-semibold">Rp 0</span>
+                </div>
+                <div id="cart-discount-row" class="hidden justify-between text-emerald-600 font-semibold">
+                    <span>Diskon Grosir Otomatis</span>
+                    <span id="cart-discount-amount">- Rp 0</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>Total Estimasi</span>
+                    <span id="cart-total" class="text-amber-600 text-lg">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- Customer Details -->
+            <div class="space-y-2.5 pt-1">
+                <input type="text" id="cust-name" placeholder="Nama Pemesan / Nama Toko *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-0 bg-white">
+                <textarea id="cust-address" rows="2" placeholder="Alamat Lengkap Pengiriman *" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-0 bg-white"></textarea>
+            </div>
+
+            <button onclick="checkoutWhatsApp()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                Pesan via WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Data Katalog Produk Minyak Goreng
+        const products = [
+            {
+                id: 'pouch-1l',
+                name: 'Migor Vidaal Pouch Refill 1L',
+                category: 'pouch',
+                badge: 'Terlaris Rumah Tangga',
+                desc: 'Kemasan pouch ekonomis 1 Liter. Praktis untuk isi ulang dapur harian, jernih 2x penyaringan.',
+                unitLabel: 'Per Pouch (1L)',
+                price: 16000,
+                dusInfo: '1 Dus = 12 Pouch (Rp 186.000)',
+                svgType: 'pouch1'
+            },
+            {
+                id: 'pouch-2l',
+                name: 'Migor Vidaal Pouch Refill 2L',
+                category: 'pouch',
+                badge: 'Hemat Keluarga',
+                desc: 'Kemasan pouch ukuran 2 Liter lebih hemat. Mengandung Vitamin A & Omega 9 alami.',
+                unitLabel: 'Per Pouch (2L)',
+                price: 31500,
+                dusInfo: '1 Dus = 6 Pouch (Rp 183.000)',
+                svgType: 'pouch2'
+            },
+            {
+                id: 'botol-1l',
+                name: 'Migor Vidaal Botol Premium 1L',
+                category: 'botol',
+                badge: 'Anti Tumpah',
+                desc: 'Kemasan botol PET kokoh dengan tutup ulir higienis. Mudah dituang dan disimpan.',
+                unitLabel: 'Per Botol (1L)',
+                price: 17000,
+                dusInfo: '1 Dus = 12 Botol (Rp 198.000)',
+                svgType: 'botol1'
+            },
+            {
+                id: 'botol-2l',
+                name: 'Migor Vidaal Botol Gagang 2L',
+                category: 'botol',
+                badge: 'Favorit Warung',
+                desc: 'Botol besar 2 Liter dilengkapi pegangan ergonomis. Cocok untuk stok dapur & pajangan toko.',
+                unitLabel: 'Per Botol (2L)',
+                price: 33000,
+                dusInfo: '1 Dus = 6 Botol (Rp 192.000)',
+                svgType: 'botol2'
+            },
+            {
+                id: 'jerigen-5l',
+                name: 'Migor Vidaal Jerigen 5 Liter',
+                category: 'jerigen',
+                badge: 'Khusus UMKM',
+                desc: 'Jerigen tebal food-grade kapasitas 5 Liter. Pilihan tepat untuk warung makan & pedagang gorengan.',
+                unitLabel: 'Per Jerigen (5L)',
+                price: 79000,
+                dusInfo: '1 Dus = 4 Jerigen (Rp 310.000)',
+                svgType: 'jerigen5'
+            },
+            {
+                id: 'jerigen-18l',
+                name: 'Migor Vidaal Jerigen Curah 18L',
+                category: 'jerigen',
+                badge: 'Katering & Resto',
+                desc: 'Kemasan industri/katering 18 Liter tersegel pabrik. Tahan panas tinggi & lebih irit pemakaian.',
+                unitLabel: 'Per Jerigen (18L)',
+                price: 265000,
+                dusInfo: 'Beli > 10 Jerigen Diskon 3%',
+                svgType: 'jerigen18'
+            }
+        ];
+
+        // State Keranjang Belanja
+        let cart = [];
+
+        // Format Rupiah
+        function formatRupiah(num) {
+            return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+        }
+
+        // Generator Ilustrasi SVG Produk
+        function getProductSVG(type) {
+            if (type === 'pouch1' || type === 'pouch2') {
+                const label = type === 'pouch1' ? '1L' : '2L';
+                const scale = type === 'pouch2' ? 'scale-110' : '';
+                return `
+                <svg class="w-28 h-32 mx-auto ${scale} transition-transform group-hover:scale-105" viewBox="0 0 100 120" fill="none">
+                    <path d="M24 14 L76 14 L84 106 C84 111 80 114 75 114 L25 114 C20 114 16 111 16 106 Z" fill="#FBBF24"/>
+                    <path d="M24 14 L76 14 L78 25 L22 25 Z" fill="#D97706"/>
+                    <path d="M24 25 L76 25 L82 104 L18 104 Z" fill="url(#goldGrad)" opacity="0.9"/>
+                    <circle cx="50" cy="64" r="22" fill="#FFFFFF"/>
+                    <path d="M50 49 C50 49 60 60 60 67 A10 10 0 0 1 40 67 C40 60 50 49 50 49 Z" fill="#F59E0B"/>
+                    <rect x="33" y="90" width="34" height="14" rx="4" fill="#92400E"/>
+                    <text x="50" y="100" text-anchor="middle" fill="#FEF3C7" font-size="9" font-weight="bold">POUCH ${label}</text>
+                    <defs>
+                        <linearGradient id="goldGrad" x1="50" y1="25" x2="50" y2="104" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FDE047"/>
+                            <stop offset="1" stop-color="#F59E0B"/>
+                        </linearGradient>
+                    </defs>
+                </svg>`;
+            }
+            if (type === 'botol1' || type === 'botol2') {
+                const label = type === 'botol1' ? '1L' : '2L';
+                return `
+                <svg class="w-28 h-32 mx-auto transition-transform group-hover:scale-105" viewBox="0 0 100 120" fill="none">
+                    <rect x="41" y="6" width="18" height="10" rx="2" fill="#B45309"/>
+                    <path d="M42 16 L58 16 L68 38 L68 106 C68 111 64 114 59 114 L41 114 C36 114 32 111 32 106 L32 38 Z" fill="#FDE047" stroke="#F59E0B" stroke-width="2"/>
+                    ${type === 'botol2' ? '<path d="M68 44 L76 44 C79 44 80 46 80 49 L80 74 C80 77 79 79 76 79 L68 79" stroke="#D97706" stroke-width="5" fill="none"/>' : ''}
+                    <rect x="33" y="54" width="34" height="34" rx="4" fill="#FFFFFF"/>
+                    <path d="M50 59 C50 59 56 66 56 70 A6 6 0 0 1 44 70 C44 66 50 59 50 59 Z" fill="#D97706"/>
+                    <text x="50" y="83" text-anchor="middle" fill="#92400E" font-size="9" font-weight="bold">BOTOL ${label}</text>
+                </svg>`;
+            }
+            // Jerigen 5L / 18L
+            const label = type === 'jerigen5' ? '5 LITER' : '18 LITER';
+            return `
+            <svg class="w-28 h-32 mx-auto transition-transform group-hover:scale-105" viewBox="0 0 100 120" fill="none">
+                <rect x="36" y="8" width="22" height="10" rx="2" fill="#92400E"/>
+                <path d="M22 20 L65 20 L82 35 L82 106 C82 111 78 114 73 114 L22 114 C17 114 14 111 14 106 L14 28 C14 23 17 20 22 20 Z" fill="#F59E0B"/>
+                <rect x="58" y="28" width="14" height="22" rx="6" fill="#B45309"/>
+                <rect x="23" y="58" width="50" height="36" rx="6" fill="#FFFFFF"/>
+                <text x="48" y="75" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold">${label}</text>
+                <text x="48" y="87" text-anchor="middle" fill="#64748B" font-size="7" font-weight="600">FOOD GRADE</text>
+            </svg>`;
+        }
+
+        // Render Katalog Produk
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="group bg-white rounded-3xl border border-slate-200/90 hover:border-amber-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden">
+                    <!-- Top Visual Area -->
+                    <div class="relative bg-gradient-to-b from-amber-50/90 to-white pt-8 pb-6 px-6 text-center border-b border-slate-100">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+                            ${product.badge}
+                        </span>
+                        ${getProductSVG(product.svgType)}
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-amber-600 mb-1">${product.unitLabel}</div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-2">${product.name}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">${product.desc}</p>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100">
+                            <div class="flex items-baseline justify-between mb-1">
+                                <span class="text-2xl font-extrabold text-slate-900">${formatRupiah(product.price)}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mb-4">${product.dusInfo}</p>
+
+                            <button onclick="addToCart('${product.id}', '${product.name}', ${product.price}, 1)"
+                                class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-amber-500/20 transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Kategori Produk
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 text-white shadow-md shadow-amber-500/20 transition-all';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition-all';
+                }
+            });
+            renderProducts(category);
+        }
+
+        // Kalkulator Grosir Functions
+        function syncCalcQty(val) {
+            document.getElementById('calc-qty').value = val;
+            calculateWholesale();
+        }
+
+        function syncCalcSlider(val) {
+            let num = parseInt(val) || 1;
+            if (num < 1) num = 1;
+            document.getElementById('calc-qty-slider').value = Math.min(num, 100);
+            calculateWholesale();
+        }
+
+        function calculateWholesale() {
+            const select = document.getElementById('calc-product');
+            const option = select.options[select.selectedIndex];
+            const unitPrice = parseInt(option.dataset.price);
+            const unitLiters = parseInt(option.dataset.liters);
+            const qty = Math.max(1, parseInt(document.getElementById('calc-qty').value) || 1);
+
+            // Tentukan Diskon Bertingkat
+            let discountRate = 0;
+            if (qty > 50) {
+                discountRate = 0.07;
+            } else if (qty > 10) {
+                discountRate = 0.03;
+            }
+
+            const subtotal = unitPrice * qty;
+            const savings = subtotal * discountRate;
+            const finalTotal = subtotal - savings;
+            const totalLiters = unitLiters * qty;
+            const pricePerLiter = finalTotal / totalLiters;
+
+            // Update UI Kalkulator
+            document.getElementById('calc-qty-badge').textContent = `${qty} Unit`;
+            document.getElementById('calc-discount-pill').textContent = discountRate > 0 ? `Diskon ${(discountRate * 100)}% Aktif` : 'Harga Reguler (0%)';
+            document.getElementById('calc-total-liters').textContent = `${totalLiters.toLocaleString('id-ID')} Liter`;
+            document.getElementById('calc-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('calc-savings').textContent = `- ${formatRupiah(savings)}`;
+            document.getElementById('calc-per-liter').textContent = `${formatRupiah(pricePerLiter)} / L`;
+            document.getElementById('calc-final-total').textContent = formatRupiah(finalTotal);
+
+            // Highlight Tier Box
+            const t0 = document.getElementById('tier-0');
+            const t1 = document.getElementById('tier-1');
+            const t2 = document.getElementById('tier-2');
+            [t0, t1, t2].forEach(el => el.className = 'p-2.5 rounded-xl border bg-white border-slate-200 transition-all');
+
+            if (qty > 50) {
+                t2.className = 'p-2.5 rounded-xl border-2 bg-emerald-50 border-emerald-500 transition-all';
+            } else if (qty > 10) {
+                t1.className = 'p-2.5 rounded-xl border-2 bg-amber-50 border-amber-500 transition-all';
+            } else {
+                t0.className = 'p-2.5 rounded-xl border-2 bg-slate-100 border-slate-400 transition-all';
+            }
+        }
+
+        // Masukkan Hasil Kalkulator ke Keranjang
+        function addWholesaleToCart() {
+            const select = document.getElementById('calc-product');
+            const option = select.options[select.selectedIndex];
+            const id = 'grosir-' + option.value;
+            const name = option.text.split('—')[0].trim() + ` (${option.dataset.unit})`;
+            const price = parseInt(option.dataset.price);
+            const qty = Math.max(1, parseInt(document.getElementById('calc-qty').value) || 1);
+
+            addToCart(id, name, price, qty, true);
+            toggleCart(true);
+        }
+
+        // Manajemen Keranjang Belanja
+        function addToCart(id, name, price, qty = 1, isWholesale = false) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ id, name, price, qty, isWholesale });
+            }
+            updateCartUI();
+            showToast(`"${name}" (${qty}x) ditambahkan ke keranjang!`);
+        }
+
+        function updateItemQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-400 flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-slate-700 font-bold">Keranjang masih kosong</p>
+                        <p class="text-xs text-slate-500 mt-1">Pilih produk minyak goreng di katalog untuk mulai memesan.</p>
+                    </div>
+                `;
+                document.getElementById('cart-subtotal').textContent = 'Rp 0';
+                document.getElementById('cart-discount-row').classList.add('hidden');
+                document.getElementById('cart-total').textContent = 'Rp 0';
+                return;
+            }
+
+            let subtotal = 0;
+            let wholesaleQtyCount = 0;
+
+            container.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.qty;
+                subtotal += itemTotal;
+                if (item.isWholesale || item.id === 'jerigen-18l') {
+                    wholesaleQtyCount += item.qty;
+                }
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+                            <p class="text-xs text-amber-700 font-semibold mt-0.5">${formatRupiah(item.price)} / unit</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl p-1">
+                            <button onclick="updateItemQty('${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 font-bold text-slate-700">-</button>
+                            <span class="w-7 text-center text-xs font-extrabold text-slate-900">${item.qty}</span>
+                            <button onclick="updateItemQty('${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-amber-50 font-bold text-amber-700">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Hitung diskon grosir jika total unit grosir > 10
+            let discountRate = 0;
+            if (wholesaleQtyCount > 50) discountRate = 0.07;
+            else if (wholesaleQtyCount > 10) discountRate = 0.03;
+
+            const discountAmount = subtotal * discountRate;
+            const finalTotal = subtotal - discountAmount;
+
+            document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
+            if (discountAmount > 0) {
+                document.getElementById('cart-discount-row').classList.remove('hidden');
+                document.getElementById('cart-discount-row').classList.add('flex');
+                document.getElementById('cart-discount-amount').textContent = `- ${formatRupiah(discountAmount)} (${discountRate * 100}%)`;
+            } else {
+                document.getElementById('cart-discount-row').classList.add('hidden');
+                document.getElementById('cart-discount-row').classList.remove('flex');
+            }
+            document.getElementById('cart-total').textContent = formatRupiah(finalTotal);
+        }
+
+        // Toggle Drawer Keranjang
+        function toggleCart(forceOpen = null) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (forceOpen === true || isClosed) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Checkout & Format Pesan WhatsApp
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Keranjang belanja Anda masih kosong!', 'error');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name || !address) {
+                showToast('Mohon isi Nama Pemesan dan Alamat Pengiriman.', 'error');
+                return;
+            }
+
+            let subtotal = 0;
+            let wholesaleQtyCount = 0;
+            let itemLines = '';
+
+            cart.forEach((item, index) => {
+                const lineTotal = item.price * item.qty;
+                subtotal += lineTotal;
+                if (item.isWholesale || item.id === 'jerigen-18l') {
+                    wholesaleQtyCount += item.qty;
+                }
+                itemLines += `${index + 1}. ${item.name} (${item.qty}x) = ${formatRupiah(lineTotal)}\n`;
+            });
+
+            let discountRate = 0;
+            if (wholesaleQtyCount > 50) discountRate = 0.07;
+            else if (wholesaleQtyCount > 10) discountRate = 0.03;
+
+            const discountAmount = subtotal * discountRate;
+            const finalTotal = subtotal - discountAmount;
+
+            let message = `Halo Admin *Migor Vidaal*, saya ingin memesan minyak goreng dengan rincian:\n\n`;
+            message += `*Data Pemesan:*\n`;
+            message += `• Nama/Toko: ${name}\n`;
+            message += `• Alamat: ${address}\n\n`;
+            message += `*Daftar Pesanan:*\n${itemLines}\n`;
+            message += `Subtotal: ${formatRupiah(subtotal)}\n`;
+            if (discountAmount > 0) {
+                message += `Diskon Grosir (${discountRate * 100}%): -${formatRupiah(discountAmount)}\n`;
+            }
+            message += `*Total Estimasi: ${formatRupiah(finalTotal)}*\n\n`;
+            message += `Mohon info ketersediaan stok & jadwal pengirimannya. Terima kasih!`;
+
+            const phoneNumber = '628999587888'; // Nomor WhatsApp Admin Migor Vidaal
+            const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Custom Toast Notification (Pengganti alert)
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-red-600' : 'bg-slate-900 border border-amber-500/40';
+
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-white' : 'bg-amber-400'}"></span>
+                <span>${msg}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Inisialisasi Halaman
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            calculateWholesale();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
