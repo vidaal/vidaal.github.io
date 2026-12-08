@@ -1,9 +1,9 @@
-title: "Vidaal — Kehidupan yang Bernilai"
-description: "Vidaal adalah startup mesin keuangan masa depan yang membangun sistem tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia."
-url: "https://vidaal.github.io"
+title: "Warsubi — Kehidupan yang Bernilai"
+description: "Warsubi adalah startup mesin keuangan masa depan yang membangun sistem tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia."
+url: "https://warsubi.github.io"
 baseurl: ""
 lang: id
-logo: /assets/vidaal-emblem.png
+logo: /assets/warsubi-emblem.png
 markdown: kramdown
 
 defaults:

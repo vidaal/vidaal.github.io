@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="./assets/vidaal-portal-hero.svg" alt="Vidaal — Portal Web & Arsitektur Mesin Keuangan Masa Depan" width="100%" />
+<img src="./assets/warsubi-portal-hero.svg" alt="Warsubi — Portal Web & Arsitektur Mesin Keuangan Masa Depan" width="100%" />
 
 <br />
 <br />
 
 <p align="center">
-  <a href="https://vidaal.github.io">
-    <img src="https://img.shields.io/badge/Web-vidaal.github.io-0E0E11?style=for-the-badge&logo=githubpages&logoColor=D4AF37" alt="Web Vidaal" />
+  <a href="https://warsubi.github.io">
+    <img src="https://img.shields.io/badge/Web-warsubi.github.io-0E0E11?style=for-the-badge&logo=githubpages&logoColor=D4AF37" alt="Web Warsubi" />
   </a>
   <a href="https://surga.gitlab.io">
     <img src="https://img.shields.io/badge/Portal-surga.gitlab.io-0E0E11?style=for-the-badge&logo=gitlab&logoColor=D4AF37" alt="Portal Surga GitLab" />
@@ -19,10 +19,10 @@
     <img src="https://img.shields.io/badge/Telegram-@warsubi-0E0E11?style=for-the-badge&logo=telegram&logoColor=E4E4E7" alt="Telegram @warsubi" />
   </a>
   <a href="mailto:warsaldo@proton.me">
-    <img src="https://img.shields.io/badge/Email-warsaldo%40proton.me-0E0E11?style=for-the-badge&logo=protonmail&logoColor=D4AF37" alt="Email Vidaal" />
+    <img src="https://img.shields.io/badge/Email-warsaldo%40proton.me-0E0E11?style=for-the-badge&logo=protonmail&logoColor=D4AF37" alt="Email Warsubi" />
   </a>
-  <a href="https://github.com/vidaal">
-    <img src="https://img.shields.io/badge/GitHub-@vidaal-0E0E11?style=for-the-badge&logo=github&logoColor=E4E4E7" alt="GitHub @vidaal" />
+  <a href="https://github.com/warsubi">
+    <img src="https://img.shields.io/badge/GitHub-@warsubi-0E0E11?style=for-the-badge&logo=github&logoColor=E4E4E7" alt="GitHub @warsubi" />
   </a>
 </p>
 
@@ -32,11 +32,11 @@
 
 ## Gerbang Utama · Kehidupan yang Bernilai
 
-Selamat datang di portal web resmi **Vidaal** — *Kehidupan yang Bernilai · Startup Mesin Keuangan Masa Depan*.
+Selamat datang di portal web resmi **Warsubi** — *Kehidupan yang Bernilai · Startup Mesin Keuangan Masa Depan*.
 
 Seluruh ekosistem ini dibangun di atas satu prinsip yang jernih: **persiapan perang adalah agar tetap damai atau mencari kemenangan.** Pasar keuangan global bergerak 24/7 tanpa mengenal lelah; karena itu ketenangan hidup dan kesejahteraan jangka panjang menuntut sistem yang disiplin, terukur, dan tangguh menghadapi gejolak.
 
-Portal `vidaal.github.io` menghimpun arsitektur teknologi, pustaka pembelajaran, serta aplikasi web aktif yang dirancang untuk melahirkan, menjaga, dan menumbuhkan **kehidupan yang bernilai**—hidup yang **damai, sejahtera, dan bahagia**.
+Portal `warsubi.github.io` menghimpun arsitektur teknologi, pustaka pembelajaran, serta aplikasi web aktif yang dirancang untuk melahirkan, menjaga, dan menumbuhkan **kehidupan yang bernilai**—hidup yang **damai, sejahtera, dan bahagia**.
 
 > *"Kami membangun ruang riset tempat strategi diuji secara jujur, ruang perisai tempat algoritma menjaga modal tanpa emosi, dan ruang kesejahteraan tempat hasil karya mengalir demi kehidupan yang bernilai."*
 
@@ -44,29 +44,29 @@ Portal `vidaal.github.io` menghimpun arsitektur teknologi, pustaka pembelajaran,
 
 ## Layanan & Aplikasi Web Aktif
 
-Halaman dan aplikasi web berikut dapat diakses langsung melalui domain `vidaal.github.io` dan portal pendamping:
+Halaman dan aplikasi web berikut dapat diakses langsung melalui domain `warsubi.github.io` dan portal pendamping:
 
 | Layanan / Aplikasi | Tautan Langsung | Keterangan |
 | :--- | :--- | :--- |
-| **Buku Pegangan GT** | [**`vidaal.github.io/bk/`**](https://vidaal.github.io/bk/) | Dokumentasi 15 bab metode *Grafik Tabranij (GT)*, panduan manajemen risiko, & *visualizer* interaktif. |
-| **Lab Kristal Harga (GT 3D)** | [**`vidaal.github.io/tabranij/`**](https://vidaal.github.io/tabranij/) | Aplikasi web visualisasi 3D *Crystal Canvas* untuk eksplorasi struktur harga *Grafik Tabranij*. |
-| **Kalender Jawa 2026–2027** | [**`vidaal.github.io/k/`**](https://vidaal.github.io/k/) | Kalender Jawa modern & lengkap (weton, pasaran, dan penanggalan Nusantara). |
-| **Kartu Nama Digital** | [**`vidaal.github.io/kartu/`**](https://vidaal.github.io/kartu/) | Identitas kontak digital interaktif beserta aset unduhan kartu nama & vCard. |
-| **Penawaran & Layanan Web** | [**`vidaal.github.io/penawaran/`**](https://vidaal.github.io/penawaran/) | Halaman informasi pengembangan web dan solusi digital. |
-| **Etalase Hospitality** | [**`vidaal.github.io/hotelindahjombang.html`**](https://vidaal.github.io/hotelindahjombang.html) | Contoh etalase web sektor riil & properti (*Hotel Indah Jombang*). |
-| **Portal Arsip Pendamping** | [**`surga.gitlab.io`**](https://surga.gitlab.io) | Situs arsip, catatan pemikiran, & jaringan publikasi pendamping ekosistem Vidaal. |
+| **Buku Pegangan GT** | [**`warsubi.github.io/bk/`**](https://warsubi.github.io/bk/) | Dokumentasi 15 bab metode *Grafik Tabranij (GT)*, panduan manajemen risiko, & *visualizer* interaktif. |
+| **Lab Kristal Harga (GT 3D)** | [**`warsubi.github.io/tabranij/`**](https://warsubi.github.io/tabranij/) | Aplikasi web visualisasi 3D *Crystal Canvas* untuk eksplorasi struktur harga *Grafik Tabranij*. |
+| **Kalender Jawa 2026–2027** | [**`warsubi.github.io/k/`**](https://warsubi.github.io/k/) | Kalender Jawa modern & lengkap (weton, pasaran, dan penanggalan Nusantara). |
+| **Kartu Nama Digital** | [**`warsubi.github.io/kartu/`**](https://warsubi.github.io/kartu/) | Identitas kontak digital interaktif beserta aset unduhan kartu nama & vCard. |
+| **Penawaran & Layanan Web** | [**`warsubi.github.io/penawaran/`**](https://warsubi.github.io/penawaran/) | Halaman informasi pengembangan web dan solusi digital. |
+| **Etalase Hospitality** | [**`warsubi.github.io/hotelindahjombang.html`**](https://warsubi.github.io/hotelindahjombang.html) | Contoh etalase web sektor riil & properti (*Hotel Indah Jombang*). |
+| **Portal Arsip Pendamping** | [**`surga.gitlab.io`**](https://surga.gitlab.io) | Situs arsip, catatan pemikiran, & jaringan publikasi pendamping ekosistem Warsubi. |
 
 ---
 
 ## Arsitektur Sistem · Tiga Lapisan
 
 <div align="center">
-  <img src="./assets/vidaal-architecture.svg" alt="Arsitektur Tiga Lapisan Vidaal: Ruang Kelahiran, Ruang Perisai, Ruang Kesejahteraan" width="100%" />
+  <img src="./assets/warsubi-architecture.svg" alt="Arsitektur Tiga Lapisan Warsubi: Ruang Kelahiran, Ruang Perisai, Ruang Kesejahteraan" width="100%" />
 </div>
 
 <br />
 
-Untuk menjaga ketenangan sekaligus ketajaman sistem, **Vidaal** memisahkan proses riset, eksekusi modal, dan pengelolaan hasil ke dalam tiga lapisan yang saling menopang:
+Untuk menjaga ketenangan sekaligus ketajaman sistem, **Warsubi** memisahkan proses riset, eksekusi modal, dan pengelolaan hasil ke dalam tiga lapisan yang saling menopang:
 
 ### 1. Ruang Kelahiran *(Foundry & Riset Kuantitatif)*
 Lapisan perakitan pengetahuan, pengujian hipotesis, dan penyimpanan aset intelektual:
@@ -101,31 +101,31 @@ Muara dari seluruh kerja teknologi—mengubah efisiensi algoritma menjadi ketaha
 
 ---
 
-## Peta Repositori Ekosistem `@vidaal`
+## Peta Repositori Ekosistem `@warsubi`
 
 | Kelompok | Repositori | Fokus & Peran |
 | :--- | :--- | :--- |
-| **Identitas Utama** | [**`vidaal`**](https://github.com/vidaal/vidaal) · [**`vidaal.github.io`**](https://github.com/vidaal/vidaal.github.io) | Profil organisasi **Vidaal** (*Kehidupan yang Bernilai*) dan portal web utama beserta arsitektur sistem. |
-| **Mesin & Riset** | [**`menuang`**](https://github.com/vidaal/menuang) · [**`tabranij`**](https://github.com/vidaal/tabranij) · [**`CINDOLAB`**](https://github.com/vidaal/CINDOLAB) · [**`grafiktabranij`**](https://github.com/vidaal/grafiktabranij) | Sistem *algorithmic trading* MQL5, *GT 3D*, laboratorium riset kuantitatif, & ekosistem *Grafik Tabranij*. |
-| **Otomasi Bot** | [**`tanyahargabot`**](https://github.com/vidaal/tanyahargabot) · [**`blubcabot`**](https://github.com/vidaal/blubcabot) | Pemantau harga aktual `XAUUSD` *real-time* dan eksperimen otomasi transaksi finansial Python. |
-| **Filosofi & Kendali** | [**`arema`**](https://github.com/vidaal/arema) · [**`bk`**](https://github.com/vidaal/bk) · [**`surgatrader`**](https://github.com/vidaal/surgatrader) | Edukasi analogi *Perang Saldo*, buku pegangan metode GT, dan *Command Center* Android `XAUUSD`. |
-| **Aset, Riil & Keluarga** | [**`beloved`**](https://github.com/vidaal/beloved) · [**`gitblob`**](https://github.com/vidaal/gitblob) · [**`hotel`**](https://github.com/vidaal/hotel) · [**`dompetkeluarga`**](https://github.com/vidaal/dompetkeluarga) | Portofolio & analisis Bitcoin (PBB), *Hospitality Blueprint*, serta aplikasi *Dompet Keluarga*. |
+| **Identitas Utama** | [**`warsubi`**](https://github.com/warsubi/warsubi) · [**`warsubi.github.io`**](https://github.com/warsubi/warsubi.github.io) | Profil organisasi **Warsubi** (*Kehidupan yang Bernilai*) dan portal web utama beserta arsitektur sistem. |
+| **Mesin & Riset** | [**`menuang`**](https://github.com/warsubi/menuang) · [**`tabranij`**](https://github.com/warsubi/tabranij) · [**`CINDOLAB`**](https://github.com/warsubi/CINDOLAB) · [**`grafiktabranij`**](https://github.com/warsubi/grafiktabranij) | Sistem *algorithmic trading* MQL5, *GT 3D*, laboratorium riset kuantitatif, & ekosistem *Grafik Tabranij*. |
+| **Otomasi Bot** | [**`tanyahargabot`**](https://github.com/warsubi/tanyahargabot) · [**`blubcabot`**](https://github.com/warsubi/blubcabot) | Pemantau harga aktual `XAUUSD` *real-time* dan eksperimen otomasi transaksi finansial Python. |
+| **Filosofi & Kendali** | [**`arema`**](https://github.com/warsubi/arema) · [**`bk`**](https://github.com/warsubi/bk) · [**`surgatrader`**](https://github.com/warsubi/surgatrader) | Edukasi analogi *Perang Saldo*, buku pegangan metode GT, dan *Command Center* Android `XAUUSD`. |
+| **Aset, Riil & Keluarga** | [**`beloved`**](https://github.com/warsubi/beloved) · [**`gitblob`**](https://github.com/warsubi/gitblob) · [**`hotel`**](https://github.com/warsubi/hotel) · [**`dompetkeluarga`**](https://github.com/warsubi/dompetkeluarga) | Portofolio & analisis Bitcoin (PBB), *Hospitality Blueprint*, serta aplikasi *Dompet Keluarga*. |
 
 ---
 
 ## Kanal Resmi & Kolaborasi
 
 <p align="center">
-  <a href="https://vidaal.github.io"><b>vidaal.github.io</b></a> &nbsp;·&nbsp;
+  <a href="https://warsubi.github.io"><b>warsubi.github.io</b></a> &nbsp;·&nbsp;
   <a href="https://surga.gitlab.io"><b>surga.gitlab.io</b></a> &nbsp;·&nbsp;
   <a href="https://x.com/javavida"><b>X @javavida</b></a> &nbsp;·&nbsp;
   <a href="https://t.me/warsubi"><b>Telegram @warsubi</b></a> &nbsp;·&nbsp;
   <a href="mailto:warsaldo@proton.me"><b>warsaldo@proton.me</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/vidaal"><b>GitHub @vidaal</b></a>
+  <a href="https://github.com/warsubi"><b>GitHub @warsubi</b></a>
 </p>
 
 <br />
 
 <div align="center">
-  <img src="./assets/vidaal-portal-footer.svg" alt="Vidaal — Membangun sistem yang tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia." width="100%" />
+  <img src="./assets/warsubi-portal-footer.svg" alt="Warsubi — Membangun sistem yang tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia." width="100%" />
 </div>

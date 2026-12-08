@@ -1,11 +1,11 @@
 /* ==========================================================================
-   VIDAAL · Pustaka Metode GT (TABRANIJ)
-   Synchronized 100% with vidaal.github.io — Minimalist Obsidian & Champagne Gold
+   WARSUBI · Pustaka Metode GT (TABRANIJ)
+   Synchronized 100% with warsubi.github.io — Minimalist Obsidian & Champagne Gold
    + Warm Ivory Seal Light Mode (#FAF6EE)
    ========================================================================== */
 
 :root {
-  /* Dark Theme (Default — synchronized with vidaal.github.io & kartu/) */
+  /* Dark Theme (Default — synchronized with warsubi.github.io & kartu/) */
   --bg: #040d10;
   --bg-sidebar: rgba(6, 20, 25, 0.88);
   --bg-elevated: rgba(11, 31, 38, 0.72);
@@ -50,7 +50,7 @@
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
-/* Warm Ivory Light Mode — matches Vidaal Brand Seal (#FAF6EE) */
+/* Warm Ivory Light Mode — matches Warsubi Brand Seal (#FAF6EE) */
 [data-theme="light"] {
   --bg: #FAF6EE;
   --bg-sidebar: #F3EDE0;
@@ -524,7 +524,7 @@ body {
   font-size: 0.95rem;
 }
 
-/* Markdown Typography (Identical feel to vidaal.github.io) */
+/* Markdown Typography (Identical feel to warsubi.github.io) */
 .markdown-body h1 {
   font-family: var(--font-serif);
   font-size: 2.05rem;

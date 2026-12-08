@@ -1,6 +1,6 @@
 ﻿# TABRANIJ — Ringkasan & Filosofi
 
-Buku pegangan resmi ekosistem **Vidaal** (*Kehidupan yang Bernilai*) untuk grup investasi dan *trading* menggunakan metode **GT (Grafik Tabranij)** — Bab 1 hingga Bab 15.
+Buku pegangan resmi ekosistem **Warsubi** (*Kehidupan yang Bernilai*) untuk grup investasi dan *trading* menggunakan metode **GT (Grafik Tabranij)** — Bab 1 hingga Bab 15.
 
 > *Persiapan perang adalah agar tetap damai atau mencari kemenangan.* Sistem baca grafik yang objektif membantu kita menjaga ketenangan, melindungi modal, dan membangun kehidupan yang bernilai.
 
@@ -33,6 +33,6 @@ Aturan Bias         : Inti >= Awal (Naik / Bullish) | Inti < Awal (Turun / Beari
 - Pilih bagian di sidebar kiri untuk berpindah antar bab, atau tekan `Ctrl + K` untuk mencari istilah apa saja.
 - Mulai membaca secara berurutan dari [Bab 1 — Pengenalan](#01-pengenalan).
 - Gunakan panel kanan untuk mengecek **Rumus**, menyalin **Kode** (`JavaScript`, `Python`, `Pine Script`), atau mencoba **Simulator TARI** secara langsung.
-- Jelajahi juga [Lab Kristal 3D (`vidaal.github.io/tabranij/`)](https://vidaal.github.io/tabranij/) dan [Repositori `bk` di GitHub](https://github.com/vidaal/bk).
+- Jelajahi juga [Lab Kristal 3D (`warsubi.github.io/tabranij/`)](https://warsubi.github.io/tabranij/) dan [Repositori `bk` di GitHub](https://github.com/warsubi/bk).
 
 

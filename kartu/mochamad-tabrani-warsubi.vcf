@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Tabrani;Mochamad;;;
+FN:Mochamad Tabrani
+ORG:WARSUBI (Kehidupan yang Bernilai)
+TITLE:Owner & Algorithmic Trading Architect
+TEL;TYPE=CELL,VOICE:+628999587888
+EMAIL;TYPE=INTERNET:warsaldo@proton.me
+URL;TYPE=Website:https://warsubi.github.io/kartu/
+URL;TYPE=GitHub:https://github.com/warsubi
+URL;TYPE=Telegram:https://t.me/warsubi
+URL;TYPE=X:https://x.com/javavida
+NOTE:WARSUBI (Kehidupan yang Bernilai) — Startup Mesin Keuangan Masa Depan. Autonomous Quantitative Foundry & Algorithmic Execution Engine (MQL5/MT5, AI/ONNX, Python, Go, 24/7 Risk Vault).
+END:VCARD

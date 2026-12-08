@@ -15,4 +15,4 @@ Hasil (R-multiple) & Pelajaran Utama
 
 - Fokus pada **kualitas proses**, bukan sekadar satu hasil menang atau kalah.
 - Transaksi yang mengikuti aturan namun terkena SL tetap lebih sehat daripada transaksi melanggar aturan yang kebetulan profit.
-- Simpan tangkapan layar grafik sebelum dan sesudah kejadian di folder `contoh/` pada [repositori `bk`](https://github.com/vidaal/bk).
+- Simpan tangkapan layar grafik sebelum dan sesudah kejadian di folder `contoh/` pada [repositori `bk`](https://github.com/warsubi/bk).

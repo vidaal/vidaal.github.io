@@ -1,5 +1,5 @@
 /**
- * VIDAAL · Pustaka Metode GT (Grafik Tabranij)
+ * WARSUBI · Pustaka Metode GT (Grafik Tabranij)
  * ---------------------------------------------------------------------------
  * Daftar bab, urutan navigasi, rumus panel kanan, dan contoh kode.
  *
@@ -8,20 +8,20 @@
  *
  * CARA MENAMBAH BAB BARU:
  *   1. Buat file `bk/content/16-nama-bab.md`
- *   2. Tambahkan 1 objek baru di daftar `VIDAAL_BOOK_CHAPTERS` di bawah ini.
+ *   2. Tambahkan 1 objek baru di daftar `WARSUBI_BOOK_CHAPTERS` di bawah ini.
  */
 
-window.VIDAAL_BOOK_META = {
-  brand: 'VIDAAL',
+window.WARSUBI_BOOK_META = {
+  brand: 'WARSUBI',
   philosophy: 'Kehidupan yang Bernilai',
   bookTitle: 'Pustaka Metode GT · TABRANIJ',
   portalUrl: '../',
   lab3dUrl: '../tabranij/',
-  repoUrl: 'https://github.com/vidaal/vidaal.github.io/tree/main/bk',
-  githubEditBase: 'https://github.com/vidaal/vidaal.github.io/edit/main/bk/content/'
+  repoUrl: 'https://github.com/warsubi/warsubi.github.io/tree/main/bk',
+  githubEditBase: 'https://github.com/warsubi/warsubi.github.io/edit/main/bk/content/'
 };
 
-window.VIDAAL_BOOK_CHAPTERS = [
+window.WARSUBI_BOOK_CHAPTERS = [
   {
     id: 'index',
     num: '00',
@@ -350,7 +350,7 @@ if (ta.crossover(close, ta.sma(close, 20)) and isHammer)
     file: '10-tool-visualizer',
     spec: {
       fokus: 'Latihan visual langsung melalui Simulator TARI di panel kanan dan Lab Kristal 3D.',
-      identitas: 'vidaal.github.io/tabranij/'
+      identitas: 'warsubi.github.io/tabranij/'
     },
     javascript: `// Bab 10: Contoh Live Feed TARI (WebSocket)
 const ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@kline_1m');
@@ -462,9 +462,9 @@ strategy.risk.max_intraday_loss(3, strategy.percent_of_equity)`
     },
     javascript: `// Bab 14: Simpan Entri Jurnal di LocalStorage
 function logTrade(trade) {
-  const logs = JSON.parse(localStorage.getItem('vidaal_gt_trades') || '[]');
+  const logs = JSON.parse(localStorage.getItem('warsubi_gt_trades') || '[]');
   logs.push({ ...trade, date: new Date().toISOString() });
-  localStorage.setItem('vidaal_gt_trades', JSON.stringify(logs));
+  localStorage.setItem('warsubi_gt_trades', JSON.stringify(logs));
 }`,
     python: `# Bab 14: Template Entri Jurnal Trading
 jurnal_entry = {

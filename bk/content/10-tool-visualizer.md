@@ -2,11 +2,11 @@
 
 Tool visual membantu melatih kepekaan membaca empat titik **TARI** dan empat rentang (*Atas, Neto, Bawah, Julat*) secara cepat dan interaktif.
 
-## Akses Tool Resmi Vidaal
+## Akses Tool Resmi Warsubi
 
 - **Simulator Langsung:** Klik tab **Simulator** di panel sebelah kanan halaman ini untuk langsung menguji angka `T, A, R, I` beserta preset *Bullish, Bearish, Hammer, Doji,* dan *Shooting Star*.
-- **Lab Kristal 3D:** Buka [Lab Kristal Harga (`vidaal.github.io/tabranij/`)](https://vidaal.github.io/tabranij/).
-- **Kode Sumber & Tool:** Lihat [repositori `bk` di GitHub (`github.com/vidaal/bk`)](https://github.com/vidaal/bk).
+- **Lab Kristal 3D:** Buka [Lab Kristal Harga (`warsubi.github.io/tabranij/`)](https://warsubi.github.io/tabranij/).
+- **Kode Sumber & Tool:** Lihat [repositori `bk` di GitHub (`github.com/warsubi/bk`)](https://github.com/warsubi/bk).
 
 ## Cara Latihan Efektif
 
