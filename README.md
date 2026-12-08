@@ -12,8 +12,8 @@
   <a href="https://surga.gitlab.io">
     <img src="https://img.shields.io/badge/Portal-surga.gitlab.io-0E0E11?style=for-the-badge&logo=gitlab&logoColor=D4AF37" alt="Portal Surga GitLab" />
   </a>
-  <a href="https://x.com/javavida">
-    <img src="https://img.shields.io/badge/X-@javavida-0E0E11?style=for-the-badge&logo=x&logoColor=E4E4E7" alt="X @javavida" />
+  <a href="https://x.com/warsubic">
+    <img src="https://img.shields.io/badge/X-@warsubic-0E0E11?style=for-the-badge&logo=x&logoColor=E4E4E7" alt="X @warsubic" />
   </a>
   <a href="https://t.me/warsubi">
     <img src="https://img.shields.io/badge/Telegram-@warsubi-0E0E11?style=for-the-badge&logo=telegram&logoColor=E4E4E7" alt="Telegram @warsubi" />
@@ -118,7 +118,7 @@ Muara dari seluruh kerja teknologi—mengubah efisiensi algoritma menjadi ketaha
 <p align="center">
   <a href="https://warsubi.github.io"><b>warsubi.github.io</b></a> &nbsp;·&nbsp;
   <a href="https://surga.gitlab.io"><b>surga.gitlab.io</b></a> &nbsp;·&nbsp;
-  <a href="https://x.com/javavida"><b>X @javavida</b></a> &nbsp;·&nbsp;
+  <a href="https://x.com/warsubic"><b>X @warsubic</b></a> &nbsp;·&nbsp;
   <a href="https://t.me/warsubi"><b>Telegram @warsubi</b></a> &nbsp;·&nbsp;
   <a href="mailto:warsaldo@proton.me"><b>warsaldo@proton.me</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/warsubi"><b>GitHub @warsubi</b></a>
