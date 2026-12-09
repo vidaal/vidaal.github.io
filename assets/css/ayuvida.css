@@ -45,7 +45,7 @@ body {
 }
 
 /* Header Navigation */
-.warsubi-header {
+.ayuvida-header {
   position: sticky;
   top: 0;
   z-index: 40;
@@ -55,7 +55,7 @@ body {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.warsubi-header-inner {
+.ayuvida-header-inner {
   max-width: 980px;
   margin: 0 auto;
   padding: 14px 24px;
@@ -66,7 +66,7 @@ body {
   flex-wrap: wrap;
 }
 
-.warsubi-brand {
+.ayuvida-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -74,7 +74,7 @@ body {
   color: var(--text);
 }
 
-.warsubi-brand img {
+.ayuvida-brand img {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -82,20 +82,20 @@ body {
   box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
 }
 
-.warsubi-brand-text {
+.ayuvida-brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
 }
 
-.warsubi-brand-name {
+.ayuvida-brand-name {
   font-family: var(--font-serif);
   font-size: 16px;
   letter-spacing: 0.24em;
   color: var(--text);
 }
 
-.warsubi-brand-sub {
+.ayuvida-brand-sub {
   font-size: 9.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -103,14 +103,14 @@ body {
   margin-top: 2px;
 }
 
-.warsubi-nav {
+.ayuvida-nav {
   display: flex;
   align-items: center;
   gap: 20px;
   flex-wrap: wrap;
 }
 
-.warsubi-nav a {
+.ayuvida-nav a {
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 13px;
@@ -119,11 +119,11 @@ body {
   transition: color 0.18s ease;
 }
 
-.warsubi-nav a:hover {
+.ayuvida-nav a:hover {
   color: var(--gold-soft);
 }
 
-.warsubi-nav a.nav-cta {
+.ayuvida-nav a.nav-cta {
   color: var(--gold-soft);
   border: 1px solid rgba(212, 175, 55, 0.38);
   background: rgba(11, 31, 38, 0.55);
@@ -133,13 +133,13 @@ body {
   letter-spacing: 0.06em;
 }
 
-.warsubi-nav a.nav-cta:hover {
+.ayuvida-nav a.nav-cta:hover {
   background: var(--gold-dim);
   border-color: var(--gold);
 }
 
 /* Main Reading Column */
-.warsubi-main {
+.ayuvida-main {
   flex: 1;
   width: 100%;
   max-width: 980px;
@@ -147,28 +147,28 @@ body {
   padding: 36px 24px 64px;
 }
 
-.warsubi-content {
+.ayuvida-content {
   color: var(--text);
 }
 
 /* Typography */
-.warsubi-content h1,
-.warsubi-content h2,
-.warsubi-content h3,
-.warsubi-content h4 {
+.ayuvida-content h1,
+.ayuvida-content h2,
+.ayuvida-content h3,
+.ayuvida-content h4 {
   font-family: var(--font-serif);
   font-weight: 400;
   color: var(--text);
   line-height: 1.3;
 }
 
-.warsubi-content h1 {
+.ayuvida-content h1 {
   font-size: 2rem;
   letter-spacing: 0.04em;
   margin: 0 0 1rem;
 }
 
-.warsubi-content h2 {
+.ayuvida-content h2 {
   font-size: 1.48rem;
   letter-spacing: 0.02em;
   margin: 2.8rem 0 1rem;
@@ -176,7 +176,7 @@ body {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.warsubi-content h3 {
+.ayuvida-content h3 {
   font-size: 1.12rem;
   color: var(--gold-soft);
   margin: 2rem 0 0.75rem;
@@ -185,7 +185,7 @@ body {
   letter-spacing: 0.02em;
 }
 
-.warsubi-content h4 {
+.ayuvida-content h4 {
   font-size: 1rem;
   color: var(--text);
   margin: 0 0 0.6rem;
@@ -193,41 +193,41 @@ body {
   font-weight: 600;
 }
 
-.warsubi-content p {
+.ayuvida-content p {
   margin: 0 0 1.1rem;
   color: #D2E1E6;
 }
 
-.warsubi-content strong,
-.warsubi-content b {
+.ayuvida-content strong,
+.ayuvida-content b {
   color: var(--text);
   font-weight: 600;
 }
 
-.warsubi-content em,
-.warsubi-content i {
+.ayuvida-content em,
+.ayuvida-content i {
   color: #E2EEF1;
 }
 
-.warsubi-content a {
+.ayuvida-content a {
   color: var(--gold-soft);
   text-decoration: none;
   border-bottom: 1px solid rgba(212, 175, 55, 0.28);
   transition: color 0.16s ease, border-color 0.16s ease;
 }
 
-.warsubi-content a:hover {
+.ayuvida-content a:hover {
   color: #FAF0D7;
   border-bottom-color: var(--gold);
 }
 
-.warsubi-content a:has(img) {
+.ayuvida-content a:has(img) {
   border-bottom: none;
   display: inline-block;
   margin: 3px 2px;
 }
 
-.warsubi-content hr {
+.ayuvida-content hr {
   border: 0;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--border), transparent);
@@ -235,14 +235,14 @@ body {
 }
 
 /* Images & SVGs */
-.warsubi-content img {
+.ayuvida-content img {
   max-width: 100%;
   height: auto;
   border-radius: 6px;
 }
 
 /* Blockquote */
-.warsubi-content blockquote {
+.ayuvida-content blockquote {
   margin: 1.6rem 0;
   padding: 1rem 1.4rem;
   background: var(--bg-elevated);
@@ -254,24 +254,24 @@ body {
   font-style: italic;
 }
 
-.warsubi-content blockquote p:last-child {
+.ayuvida-content blockquote p:last-child {
   margin-bottom: 0;
 }
 
 /* Lists */
-.warsubi-content ul,
-.warsubi-content ol {
+.ayuvida-content ul,
+.ayuvida-content ol {
   margin: 0 0 1.25rem;
   padding-left: 1.4rem;
   color: #D2E1E6;
 }
 
-.warsubi-content li {
+.ayuvida-content li {
   margin-bottom: 0.5rem;
 }
 
 /* Code */
-.warsubi-content code {
+.ayuvida-content code {
   font-family: var(--font-mono);
   font-size: 0.84em;
   background: rgba(8, 26, 32, 0.9);
@@ -281,7 +281,7 @@ body {
   border-radius: 5px;
 }
 
-.warsubi-content pre {
+.ayuvida-content pre {
   background: rgba(6, 18, 23, 0.88);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -289,7 +289,7 @@ body {
   overflow-x: auto;
 }
 
-.warsubi-content pre code {
+.ayuvida-content pre code {
   background: transparent;
   border: 0;
   padding: 0;
@@ -297,7 +297,7 @@ body {
 }
 
 /* Tables */
-.warsubi-content table {
+.ayuvida-content table {
   width: 100%;
   border-collapse: collapse;
   margin: 1.25rem 0 1.75rem;
@@ -308,7 +308,7 @@ body {
   font-size: 0.93rem;
 }
 
-.warsubi-content thead th {
+.ayuvida-content thead th {
   text-align: left;
   font-size: 0.78rem;
   font-weight: 600;
@@ -320,19 +320,19 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-.warsubi-content tbody td {
+.ayuvida-content tbody td {
   padding: 12px 16px;
   border-top: 1px solid var(--border-subtle);
   color: #D2E1E6;
   vertical-align: top;
 }
 
-.warsubi-content tbody tr:hover {
+.ayuvida-content tbody tr:hover {
   background: rgba(94, 234, 212, 0.045);
 }
 
 /* Details Accordion */
-.warsubi-content details {
+.ayuvida-content details {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -340,40 +340,40 @@ body {
   margin: 1.4rem 0;
 }
 
-.warsubi-content details summary {
+.ayuvida-content details summary {
   cursor: pointer;
   color: var(--text);
   font-size: 0.94rem;
   list-style: none;
 }
 
-.warsubi-content details summary::-webkit-details-marker {
+.ayuvida-content details summary::-webkit-details-marker {
   display: none;
 }
 
-.warsubi-content details summary::before {
+.ayuvida-content details summary::before {
   content: "▸ ";
   color: var(--gold);
   margin-right: 4px;
 }
 
-.warsubi-content details[open] summary::before {
+.ayuvida-content details[open] summary::before {
   content: "▾ ";
 }
 
-.warsubi-content sub {
+.ayuvida-content sub {
   font-size: 0.85rem;
   color: var(--text-muted);
 }
 
 /* Footer */
-.warsubi-footer {
+.ayuvida-footer {
   border-top: 1px solid var(--border-subtle);
   background: rgba(3, 10, 13, 0.92);
   padding: 24px;
 }
 
-.warsubi-footer-inner {
+.ayuvida-footer-inner {
   max-width: 980px;
   margin: 0 auto;
   display: flex;
@@ -385,39 +385,39 @@ body {
   color: var(--text-muted);
 }
 
-.warsubi-footer-links {
+.ayuvida-footer-links {
   display: flex;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
 }
 
-.warsubi-footer-links a {
+.ayuvida-footer-links a {
   color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.16s ease;
 }
 
-.warsubi-footer-links a:hover {
+.ayuvida-footer-links a:hover {
   color: var(--gold-soft);
 }
 
 @media (max-width: 720px) {
-  .warsubi-header-inner {
+  .ayuvida-header-inner {
     padding: 12px 16px;
   }
-  .warsubi-nav {
+  .ayuvida-nav {
     gap: 12px;
   }
-  .warsubi-main {
+  .ayuvida-main {
     padding: 24px 16px 48px;
   }
-  .warsubi-content table {
+  .ayuvida-content table {
     display: block;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .warsubi-footer-inner {
+  .ayuvida-footer-inner {
     flex-direction: column;
     align-items: flex-start;
   }

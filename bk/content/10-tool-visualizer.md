@@ -2,11 +2,11 @@
 
 Tool visual membantu melatih kepekaan membaca empat titik **TARI** dan empat rentang (*Atas, Neto, Bawah, Julat*) secara cepat dan interaktif.
 
-## Akses Tool Resmi Warsubi
+## Akses Tool Resmi Ayuvida
 
 - **Simulator Langsung:** Klik tab **Simulator** di panel sebelah kanan halaman ini untuk langsung menguji angka `T, A, R, I` beserta preset *Bullish, Bearish, Hammer, Doji,* dan *Shooting Star*.
-- **Lab Kristal 3D:** Buka [Lab Kristal Harga (`warsubi.github.io/tabranij/`)](https://warsubi.github.io/tabranij/).
-- **Kode Sumber & Tool:** Lihat [repositori `bk` di GitHub (`github.com/warsubi/bk`)](https://github.com/warsubi/bk).
+- **Lab Kristal 3D:** Buka [Lab Kristal Harga (`ayuvida.github.io/tabranij/`)](https://ayuvida.github.io/tabranij/).
+- **Kode Sumber & Tool:** Lihat [repositori `bk` di GitHub (`github.com/ayuvida/bk`)](https://github.com/ayuvida/bk).
 
 ## Cara Latihan Efektif
 

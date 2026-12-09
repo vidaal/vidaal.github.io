@@ -1,5 +1,5 @@
 /**
- * WARSUBI · Pustaka Metode GT (TABRANIJ) — Application Engine
+ * AYUVIDA · Pustaka Metode GT (TABRANIJ) — Application Engine
  * ---------------------------------------------------------------------------
  * - Sidebar otomatis dibangun dari `chapters-config.js`
  * - Konten dibaca langsung dari file Markdown murni (`bk/content/*.md`) atau
@@ -11,8 +11,8 @@
 (function () {
   'use strict';
 
-  const META = window.WARSUBI_BOOK_META || {};
-  const CHAPTERS = window.WARSUBI_BOOK_CHAPTERS || [];
+  const META = window.AYUVIDA_BOOK_META || {};
+  const CHAPTERS = window.AYUVIDA_BOOK_CHAPTERS || [];
   const CHAPTER_MAP = {};
   CHAPTERS.forEach(ch => { CHAPTER_MAP[ch.id] = ch; });
 
@@ -286,7 +286,7 @@
       html = `
         <h1>${escapeHtml(chapter.title)}</h1>
         <p>Konten bab ini tersimpan di <code>bk/content/${escapeHtml(fileBase)}.md</code>.</p>
-        <blockquote>Jika membuka langsung lewat <code>file://</code> di komputer lokal, jalankan server lokal ringan (misal <code>python -m http.server</code>) atau buka versi online di <a href="https://warsubi.github.io/bk/#${chapter.id}">warsubi.github.io/bk/</a>.</blockquote>
+        <blockquote>Jika membuka langsung lewat <code>file://</code> di komputer lokal, jalankan server lokal ringan (misal <code>python -m http.server</code>) atau buka versi online di <a href="https://ayuvida.github.io/bk/#${chapter.id}">ayuvida.github.io/bk/</a>.</blockquote>
         <p><a href="${editUrl}" target="_blank" rel="noopener">Buka &amp; edit file Markdown bab ini di GitHub →</a></p>
       `;
     }
@@ -354,7 +354,7 @@
      THEME MANAGEMENT (DARK OBSIDIAN / WARM IVORY LIGHT)
      ========================================================================== */
   function initTheme() {
-    const saved = localStorage.getItem('warsubi_bk_theme') || 'dark';
+    const saved = localStorage.getItem('ayuvida_bk_theme') || 'dark';
     setTheme(saved);
 
     if (el.themeToggleBtn) {
@@ -367,7 +367,7 @@
 
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('warsubi_bk_theme', theme);
+    localStorage.setItem('ayuvida_bk_theme', theme);
     if (el.themeToggleBtn) {
       el.themeToggleBtn.textContent = theme === 'dark' ? 'Terang' : 'Gelap';
       el.themeToggleBtn.setAttribute('title', `Beralih ke mode ${theme === 'dark' ? 'terang (gading)' : 'gelap (obsidian)'}`);
@@ -433,8 +433,8 @@
 
     if (el.breadcrumbCategory) el.breadcrumbCategory.textContent = ch.category;
     if (el.breadcrumbCurrent) el.breadcrumbCurrent.textContent = ch.title;
-    if (el.chapterBadge) el.chapterBadge.textContent = ch.badge || 'METODE GT · WARSUBI';
-    document.title = `${ch.title} — Warsubi · Pustaka Metode GT`;
+    if (el.chapterBadge) el.chapterBadge.textContent = ch.badge || 'METODE GT · AYUVIDA';
+    document.title = `${ch.title} — Ayuvida · Pustaka Metode GT`;
 
     if (el.editChapterBtn && META.githubEditBase) {
       el.editChapterBtn.href = `${META.githubEditBase}${ch.file}.md`;

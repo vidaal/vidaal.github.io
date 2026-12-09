@@ -1,9 +1,9 @@
-title: "Warsubi — Kehidupan yang Bernilai"
-description: "Warsubi adalah startup mesin keuangan masa depan yang membangun sistem tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia."
-url: "https://warsubi.github.io"
+title: "Ayuvida — Kehidupan yang Bernilai"
+description: "Ayuvida adalah startup mesin keuangan masa depan yang membangun sistem tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia."
+url: "https://ayuvida.github.io"
 baseurl: ""
 lang: id
-logo: /assets/warsubi-emblem.png
+logo: /assets/ayuvida-emblem.png
 markdown: kramdown
 
 defaults:
