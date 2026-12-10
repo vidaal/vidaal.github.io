@@ -1,4 +1,4 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="90mm" height="55mm" role="img" aria-label="Kartu Nama AYUVIDA (Belakang)">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="90mm" height="55mm" role="img" aria-label="Kartu Nama WARVIDA (Belakang)">
   <defs>
     <radialGradient id="backBg" cx="50%" cy="40%" r="72%">
       <stop offset="0%" stop-color="#0E2931" />
@@ -72,7 +72,7 @@
     <path d="M 838 522 L 860 522 Q 872 522 872 510 L 872 488" />
   </g>
 
-  <!-- Central Halo & Official AYUVIDA Illustrated Circular Emblem -->
+  <!-- Central Halo & Official WARVIDA Illustrated Circular Emblem -->
   <circle cx="450" cy="166" r="165" fill="url(#centerHalo)" />
   <g transform="translate(450, 166)">
     <circle cx="0" cy="0" r="104" fill="none" stroke="#5EEAD4" stroke-width="1" stroke-opacity="0.24" />
@@ -87,7 +87,7 @@
   </g>
 
   <!-- Centered Wordmark & Tagline -->
-  <text x="450" y="314" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="400" letter-spacing="13" fill="url(#goldWordmark)">AYUVIDA</text>
+  <text x="450" y="314" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="400" letter-spacing="13" fill="url(#goldWordmark)">WARVIDA</text>
   <text x="450" y="346" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="4" fill="#E5C76B">KEHIDUPAN YANG BERNILAI</text>
 
   <line x1="330" y1="366" x2="570" y2="366" stroke="url(#goldTrim)" stroke-width="1.8" opacity="0.9" />
@@ -108,5 +108,5 @@
   <text x="450" y="448" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-style="italic" letter-spacing="0.5" fill="#CBD5E1">Startup Mesin Keuangan Masa Depan — Damai, Sejahtera, dan Bahagia.</text>
 
   <!-- Footer Links -->
-  <text x="450" y="488" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#5EEAD4" opacity="0.88">ayuvida.github.io   •   github.com/ayuvida   •   t.me/warsubi</text>
+  <text x="450" y="488" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#5EEAD4" opacity="0.88">warvida.github.io   •   github.com/warvida   •   t.me/warsubi</text>
 </svg>

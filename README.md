@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="./assets/ayuvida-portal-hero.svg" alt="Ayuvida — Portal Web & Arsitektur Mesin Keuangan Masa Depan" width="100%" />
+<img src="./assets/warvida-portal-hero.svg" alt="Warvida — Portal Web & Arsitektur Mesin Keuangan Masa Depan" width="100%" />
 
 <br />
 <br />
 
 <p align="center">
-  <a href="https://ayuvida.github.io">
-    <img src="https://img.shields.io/badge/Web-ayuvida.github.io-0E0E11?style=for-the-badge&logo=githubpages&logoColor=D4AF37" alt="Web Ayuvida" />
+  <a href="https://warvida.github.io">
+    <img src="https://img.shields.io/badge/Web-warvida.github.io-0E0E11?style=for-the-badge&logo=githubpages&logoColor=D4AF37" alt="Web Warvida" />
   </a>
   <a href="https://surga.gitlab.io">
     <img src="https://img.shields.io/badge/Portal-surga.gitlab.io-0E0E11?style=for-the-badge&logo=gitlab&logoColor=D4AF37" alt="Portal Surga GitLab" />
@@ -19,10 +19,10 @@
     <img src="https://img.shields.io/badge/Telegram-@warsubi-0E0E11?style=for-the-badge&logo=telegram&logoColor=E4E4E7" alt="Telegram @warsubi" />
   </a>
   <a href="mailto:warsaldo@proton.me">
-    <img src="https://img.shields.io/badge/Email-warsaldo%40proton.me-0E0E11?style=for-the-badge&logo=protonmail&logoColor=D4AF37" alt="Email Ayuvida" />
+    <img src="https://img.shields.io/badge/Email-warsaldo%40proton.me-0E0E11?style=for-the-badge&logo=protonmail&logoColor=D4AF37" alt="Email Warvida" />
   </a>
-  <a href="https://github.com/ayuvida">
-    <img src="https://img.shields.io/badge/GitHub-@ayuvida-0E0E11?style=for-the-badge&logo=github&logoColor=E4E4E7" alt="GitHub @ayuvida" />
+  <a href="https://github.com/warvida">
+    <img src="https://img.shields.io/badge/GitHub-@warvida-0E0E11?style=for-the-badge&logo=github&logoColor=E4E4E7" alt="GitHub @warvida" />
   </a>
 </p>
 
@@ -32,11 +32,11 @@
 
 ## Gerbang Utama · Kehidupan yang Bernilai
 
-Selamat datang di portal web resmi **Ayuvida** — *Kehidupan yang Bernilai · Startup Mesin Keuangan Masa Depan*.
+Selamat datang di portal web resmi **Warvida** — *Kehidupan yang Bernilai · Startup Mesin Keuangan Masa Depan*.
 
 Seluruh ekosistem ini dibangun di atas satu prinsip yang jernih: **persiapan perang adalah agar tetap damai atau mencari kemenangan.** Pasar keuangan global bergerak 24/7 tanpa mengenal lelah; karena itu ketenangan hidup dan kesejahteraan jangka panjang menuntut sistem yang disiplin, terukur, dan tangguh menghadapi gejolak.
 
-Portal `ayuvida.github.io` menghimpun arsitektur teknologi, pustaka pembelajaran, serta aplikasi web aktif yang dirancang untuk melahirkan, menjaga, dan menumbuhkan **kehidupan yang bernilai**—hidup yang **damai, sejahtera, dan bahagia**.
+Portal `warvida.github.io` menghimpun arsitektur teknologi, pustaka pembelajaran, serta aplikasi web aktif yang dirancang untuk melahirkan, menjaga, dan menumbuhkan **kehidupan yang bernilai**—hidup yang **damai, sejahtera, dan bahagia**.
 
 > *"Kami membangun ruang riset tempat strategi diuji secara jujur, ruang perisai tempat algoritma menjaga modal tanpa emosi, dan ruang kesejahteraan tempat hasil karya mengalir demi kehidupan yang bernilai."*
 
@@ -44,29 +44,29 @@ Portal `ayuvida.github.io` menghimpun arsitektur teknologi, pustaka pembelajaran
 
 ## Layanan & Aplikasi Web Aktif
 
-Halaman dan aplikasi web berikut dapat diakses langsung melalui domain `ayuvida.github.io` dan portal pendamping:
+Halaman dan aplikasi web berikut dapat diakses langsung melalui domain `warvida.github.io` dan portal pendamping:
 
 | Layanan / Aplikasi | Tautan Langsung | Keterangan |
 | :--- | :--- | :--- |
-| **Buku Pegangan GT** | [**`ayuvida.github.io/bk/`**](https://ayuvida.github.io/bk/) | Dokumentasi 15 bab metode *Grafik Tabranij (GT)*, panduan manajemen risiko, & *visualizer* interaktif. |
-| **Lab Kristal Harga (GT 3D)** | [**`ayuvida.github.io/tabranij/`**](https://ayuvida.github.io/tabranij/) | Aplikasi web visualisasi 3D *Crystal Canvas* untuk eksplorasi struktur harga *Grafik Tabranij*. |
-| **Kalender Jawa 2026–2027** | [**`ayuvida.github.io/k/`**](https://ayuvida.github.io/k/) | Kalender Jawa modern & lengkap (weton, pasaran, dan penanggalan Nusantara). |
-| **Kartu Nama Digital** | [**`ayuvida.github.io/kartu/`**](https://ayuvida.github.io/kartu/) | Identitas kontak digital interaktif beserta aset unduhan kartu nama & vCard. |
-| **Penawaran & Layanan Web** | [**`ayuvida.github.io/penawaran/`**](https://ayuvida.github.io/penawaran/) | Halaman informasi pengembangan web dan solusi digital. |
-| **Etalase Hospitality** | [**`ayuvida.github.io/hotelindahjombang.html`**](https://ayuvida.github.io/hotelindahjombang.html) | Contoh etalase web sektor riil & properti (*Hotel Indah Jombang*). |
-| **Portal Arsip Pendamping** | [**`surga.gitlab.io`**](https://surga.gitlab.io) | Situs arsip, catatan pemikiran, & jaringan publikasi pendamping ekosistem Ayuvida. |
+| **Buku Pegangan GT** | [**`warvida.github.io/bk/`**](https://warvida.github.io/bk/) | Dokumentasi 15 bab metode *Grafik Tabranij (GT)*, panduan manajemen risiko, & *visualizer* interaktif. |
+| **Lab Kristal Harga (GT 3D)** | [**`warvida.github.io/tabranij/`**](https://warvida.github.io/tabranij/) | Aplikasi web visualisasi 3D *Crystal Canvas* untuk eksplorasi struktur harga *Grafik Tabranij*. |
+| **Kalender Jawa 2026–2027** | [**`warvida.github.io/k/`**](https://warvida.github.io/k/) | Kalender Jawa modern & lengkap (weton, pasaran, dan penanggalan Nusantara). |
+| **Kartu Nama Digital** | [**`warvida.github.io/kartu/`**](https://warvida.github.io/kartu/) | Identitas kontak digital interaktif beserta aset unduhan kartu nama & vCard. |
+| **Penawaran & Layanan Web** | [**`warvida.github.io/penawaran/`**](https://warvida.github.io/penawaran/) | Halaman informasi pengembangan web dan solusi digital. |
+| **Etalase Hospitality** | [**`warvida.github.io/hotelindahjombang.html`**](https://warvida.github.io/hotelindahjombang.html) | Contoh etalase web sektor riil & properti (*Hotel Indah Jombang*). |
+| **Portal Arsip Pendamping** | [**`surga.gitlab.io`**](https://surga.gitlab.io) | Situs arsip, catatan pemikiran, & jaringan publikasi pendamping ekosistem Warvida. |
 
 ---
 
 ## Arsitektur Sistem · Tiga Lapisan
 
 <div align="center">
-  <img src="./assets/ayuvida-architecture.svg" alt="Arsitektur Tiga Lapisan Ayuvida: Ruang Kelahiran, Ruang Perisai, Ruang Kesejahteraan" width="100%" />
+  <img src="./assets/warvida-architecture.svg" alt="Arsitektur Tiga Lapisan Warvida: Ruang Kelahiran, Ruang Perisai, Ruang Kesejahteraan" width="100%" />
 </div>
 
 <br />
 
-Untuk menjaga ketenangan sekaligus ketajaman sistem, **Ayuvida** memisahkan proses riset, eksekusi modal, dan pengelolaan hasil ke dalam tiga lapisan yang saling menopang:
+Untuk menjaga ketenangan sekaligus ketajaman sistem, **Warvida** memisahkan proses riset, eksekusi modal, dan pengelolaan hasil ke dalam tiga lapisan yang saling menopang:
 
 ### 1. Ruang Kelahiran *(Foundry & Riset Kuantitatif)*
 Lapisan perakitan pengetahuan, pengujian hipotesis, dan penyimpanan aset intelektual:
@@ -101,31 +101,31 @@ Muara dari seluruh kerja teknologi—mengubah efisiensi algoritma menjadi ketaha
 
 ---
 
-## Peta Repositori Ekosistem `@ayuvida`
+## Peta Repositori Ekosistem `@warvida`
 
 | Kelompok | Repositori | Fokus & Peran |
 | :--- | :--- | :--- |
-| **Identitas Utama** | [**`ayuvida`**](https://github.com/ayuvida/ayuvida) · [**`ayuvida.github.io`**](https://github.com/ayuvida/ayuvida.github.io) | Profil organisasi **Ayuvida** (*Kehidupan yang Bernilai*) dan portal web utama beserta arsitektur sistem. |
-| **Mesin & Riset** | [**`menuang`**](https://github.com/ayuvida/menuang) · [**`tabranij`**](https://github.com/ayuvida/tabranij) · [**`CINDOLAB`**](https://github.com/ayuvida/CINDOLAB) · [**`grafiktabranij`**](https://github.com/ayuvida/grafiktabranij) | Sistem *algorithmic trading* MQL5, *GT 3D*, laboratorium riset kuantitatif, & ekosistem *Grafik Tabranij*. |
-| **Otomasi Bot** | [**`tanyahargabot`**](https://github.com/ayuvida/tanyahargabot) · [**`blubcabot`**](https://github.com/ayuvida/blubcabot) | Pemantau harga aktual `XAUUSD` *real-time* dan eksperimen otomasi transaksi finansial Python. |
-| **Filosofi & Kendali** | [**`arema`**](https://github.com/ayuvida/arema) · [**`bk`**](https://github.com/ayuvida/bk) · [**`surgatrader`**](https://github.com/ayuvida/surgatrader) | Edukasi analogi *Perang Saldo*, buku pegangan metode GT, dan *Command Center* Android `XAUUSD`. |
-| **Aset, Riil & Keluarga** | [**`beloved`**](https://github.com/ayuvida/beloved) · [**`gitblob`**](https://github.com/ayuvida/gitblob) · [**`hotel`**](https://github.com/ayuvida/hotel) · [**`dompetkeluarga`**](https://github.com/ayuvida/dompetkeluarga) | Portofolio & analisis Bitcoin (PBB), *Hospitality Blueprint*, serta aplikasi *Dompet Keluarga*. |
+| **Identitas Utama** | [**`warvida`**](https://github.com/warvida/warvida) · [**`warvida.github.io`**](https://github.com/warvida/warvida.github.io) | Profil organisasi **Warvida** (*Kehidupan yang Bernilai*) dan portal web utama beserta arsitektur sistem. |
+| **Mesin & Riset** | [**`menuang`**](https://github.com/warvida/menuang) · [**`tabranij`**](https://github.com/warvida/tabranij) · [**`CINDOLAB`**](https://github.com/warvida/CINDOLAB) · [**`grafiktabranij`**](https://github.com/warvida/grafiktabranij) | Sistem *algorithmic trading* MQL5, *GT 3D*, laboratorium riset kuantitatif, & ekosistem *Grafik Tabranij*. |
+| **Otomasi Bot** | [**`tanyahargabot`**](https://github.com/warvida/tanyahargabot) · [**`blubcabot`**](https://github.com/warvida/blubcabot) | Pemantau harga aktual `XAUUSD` *real-time* dan eksperimen otomasi transaksi finansial Python. |
+| **Filosofi & Kendali** | [**`arema`**](https://github.com/warvida/arema) · [**`bk`**](https://github.com/warvida/bk) · [**`surgatrader`**](https://github.com/warvida/surgatrader) | Edukasi analogi *Perang Saldo*, buku pegangan metode GT, dan *Command Center* Android `XAUUSD`. |
+| **Aset, Riil & Keluarga** | [**`beloved`**](https://github.com/warvida/beloved) · [**`gitblob`**](https://github.com/warvida/gitblob) · [**`hotel`**](https://github.com/warvida/hotel) · [**`dompetkeluarga`**](https://github.com/warvida/dompetkeluarga) | Portofolio & analisis Bitcoin (PBB), *Hospitality Blueprint*, serta aplikasi *Dompet Keluarga*. |
 
 ---
 
 ## Kanal Resmi & Kolaborasi
 
 <p align="center">
-  <a href="https://ayuvida.github.io"><b>ayuvida.github.io</b></a> &nbsp;·&nbsp;
+  <a href="https://warvida.github.io"><b>warvida.github.io</b></a> &nbsp;·&nbsp;
   <a href="https://surga.gitlab.io"><b>surga.gitlab.io</b></a> &nbsp;·&nbsp;
   <a href="https://x.com/warsubic"><b>X @warsubic</b></a> &nbsp;·&nbsp;
   <a href="https://t.me/warsubi"><b>Telegram @warsubi</b></a> &nbsp;·&nbsp;
   <a href="mailto:warsaldo@proton.me"><b>warsaldo@proton.me</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/ayuvida"><b>GitHub @ayuvida</b></a>
+  <a href="https://github.com/warvida"><b>GitHub @warvida</b></a>
 </p>
 
 <br />
 
 <div align="center">
-  <img src="./assets/ayuvida-portal-footer.svg" alt="Ayuvida — Membangun sistem yang tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia." width="100%" />
+  <img src="./assets/warvida-portal-footer.svg" alt="Warvida — Membangun sistem yang tangguh demi kehidupan yang bernilai—damai, sejahtera, dan bahagia." width="100%" />
 </div>

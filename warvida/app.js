@@ -1,4 +1,4 @@
-const KUNCI = 'ayuvida-v1';
+const KUNCI = 'warvida-v1';
 const awal = { modal: 100, akun: 100, risiko: 1, batas: 3, batasNom: false, target: 3, targetNom: false, trades: [], pools: [] };
 const $ = id => document.getElementById(id);
 const angka = v => Number(v) || 0;

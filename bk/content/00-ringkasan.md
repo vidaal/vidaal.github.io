@@ -1,6 +1,6 @@
 ﻿# TABRANIJ — Ringkasan & Filosofi
 
-Buku pegangan resmi ekosistem **Ayuvida** (*Kehidupan yang Bernilai*) untuk grup investasi dan *trading* menggunakan metode **GT (Grafik Tabranij)** — Bab 1 hingga Bab 15.
+Buku pegangan resmi ekosistem **Warvida** (*Kehidupan yang Bernilai*) untuk grup investasi dan *trading* menggunakan metode **GT (Grafik Tabranij)** — Bab 1 hingga Bab 15.
 
 > *Persiapan perang adalah agar tetap damai atau mencari kemenangan.* Sistem baca grafik yang objektif membantu kita menjaga ketenangan, melindungi modal, dan membangun kehidupan yang bernilai.
 
@@ -33,6 +33,6 @@ Aturan Bias         : Inti >= Awal (Naik / Bullish) | Inti < Awal (Turun / Beari
 - Pilih bagian di sidebar kiri untuk berpindah antar bab, atau tekan `Ctrl + K` untuk mencari istilah apa saja.
 - Mulai membaca secara berurutan dari [Bab 1 — Pengenalan](#01-pengenalan).
 - Gunakan panel kanan untuk mengecek **Rumus**, menyalin **Kode** (`JavaScript`, `Python`, `Pine Script`), atau mencoba **Simulator TARI** secara langsung.
-- Jelajahi juga [Lab Kristal 3D (`ayuvida.github.io/tabranij/`)](https://ayuvida.github.io/tabranij/) dan [Repositori `bk` di GitHub](https://github.com/ayuvida/bk).
+- Jelajahi juga [Lab Kristal 3D (`warvida.github.io/tabranij/`)](https://warvida.github.io/tabranij/) dan [Repositori `bk` di GitHub](https://github.com/warvida/bk).
 
 

@@ -2,7 +2,7 @@
 
 ## 1.1 Untuk Siapa Buku Ini
 
-Buku pegangan ini disusun khusus untuk **anggota grup investasi & trading** di ekosistem **Ayuvida** yang menggunakan metode **GT (Grafik Tabranij)**.
+Buku pegangan ini disusun khusus untuk **anggota grup investasi & trading** di ekosistem **Warvida** yang menggunakan metode **GT (Grafik Tabranij)**.
 
 Tujuannya:
 
@@ -47,7 +47,7 @@ Julat = Atas + Neto + Bawah
 ## 1.3 Cara Memakai Buku Ini
 
 1. Hafalkan empat titik **TARI** dan empat rentang (*Atas, Bawah, Neto, Julat*).
-2. Latihan langsung menggunakan **Simulator TARI** di panel kanan atau di [Lab Kristal 3D](https://ayuvida.github.io/tabranij/).
+2. Latihan langsung menggunakan **Simulator TARI** di panel kanan atau di [Lab Kristal 3D](https://warvida.github.io/tabranij/).
 3. Lanjutkan berurutan ke Bagian II (Membaca Grafik) → Bagian III (Eksekusi) → Bagian IV (Checklist Harian) → Bagian V (Finansial).
 
 

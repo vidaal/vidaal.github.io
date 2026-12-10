@@ -1,5 +1,5 @@
 /**
- * AYUVIDA · Pustaka Metode GT (Grafik Tabranij)
+ * WARVIDA · Pustaka Metode GT (Grafik Tabranij)
  * ---------------------------------------------------------------------------
  * Daftar bab, urutan navigasi, rumus panel kanan, dan contoh kode.
  *
@@ -8,20 +8,20 @@
  *
  * CARA MENAMBAH BAB BARU:
  *   1. Buat file `bk/content/16-nama-bab.md`
- *   2. Tambahkan 1 objek baru di daftar `AYUVIDA_BOOK_CHAPTERS` di bawah ini.
+ *   2. Tambahkan 1 objek baru di daftar `WARVIDA_BOOK_CHAPTERS` di bawah ini.
  */
 
-window.AYUVIDA_BOOK_META = {
-  brand: 'AYUVIDA',
+window.WARVIDA_BOOK_META = {
+  brand: 'WARVIDA',
   philosophy: 'Kehidupan yang Bernilai',
   bookTitle: 'Pustaka Metode GT · TABRANIJ',
   portalUrl: '../',
   lab3dUrl: '../tabranij/',
-  repoUrl: 'https://github.com/ayuvida/ayuvida.github.io/tree/main/bk',
-  githubEditBase: 'https://github.com/ayuvida/ayuvida.github.io/edit/main/bk/content/'
+  repoUrl: 'https://github.com/warvida/warvida.github.io/tree/main/bk',
+  githubEditBase: 'https://github.com/warvida/warvida.github.io/edit/main/bk/content/'
 };
 
-window.AYUVIDA_BOOK_CHAPTERS = [
+window.WARVIDA_BOOK_CHAPTERS = [
   {
     id: 'index',
     num: '00',
@@ -350,7 +350,7 @@ if (ta.crossover(close, ta.sma(close, 20)) and isHammer)
     file: '10-tool-visualizer',
     spec: {
       fokus: 'Latihan visual langsung melalui Simulator TARI di panel kanan dan Lab Kristal 3D.',
-      identitas: 'ayuvida.github.io/tabranij/'
+      identitas: 'warvida.github.io/tabranij/'
     },
     javascript: `// Bab 10: Contoh Live Feed TARI (WebSocket)
 const ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@kline_1m');
@@ -462,9 +462,9 @@ strategy.risk.max_intraday_loss(3, strategy.percent_of_equity)`
     },
     javascript: `// Bab 14: Simpan Entri Jurnal di LocalStorage
 function logTrade(trade) {
-  const logs = JSON.parse(localStorage.getItem('ayuvida_gt_trades') || '[]');
+  const logs = JSON.parse(localStorage.getItem('warvida_gt_trades') || '[]');
   logs.push({ ...trade, date: new Date().toISOString() });
-  localStorage.setItem('ayuvida_gt_trades', JSON.stringify(logs));
+  localStorage.setItem('warvida_gt_trades', JSON.stringify(logs));
 }`,
     python: `# Bab 14: Template Entri Jurnal Trading
 jurnal_entry = {

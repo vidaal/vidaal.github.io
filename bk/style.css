@@ -1,11 +1,11 @@
 /* ==========================================================================
-   AYUVIDA · Pustaka Metode GT (TABRANIJ)
-   Synchronized 100% with ayuvida.github.io — Minimalist Obsidian & Champagne Gold
+   WARVIDA · Pustaka Metode GT (TABRANIJ)
+   Synchronized 100% with warvida.github.io — Minimalist Obsidian & Champagne Gold
    + Warm Ivory Seal Light Mode (#FAF6EE)
    ========================================================================== */
 
 :root {
-  /* Dark Theme (Default — synchronized with ayuvida.github.io & kartu/) */
+  /* Dark Theme (Default — synchronized with warvida.github.io & kartu/) */
   --bg: #040d10;
   --bg-sidebar: rgba(6, 20, 25, 0.88);
   --bg-elevated: rgba(11, 31, 38, 0.72);
@@ -50,7 +50,7 @@
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
-/* Warm Ivory Light Mode — matches Ayuvida Brand Seal (#FAF6EE) */
+/* Warm Ivory Light Mode — matches Warvida Brand Seal (#FAF6EE) */
 [data-theme="light"] {
   --bg: #FAF6EE;
   --bg-sidebar: #F3EDE0;
@@ -524,7 +524,7 @@ body {
   font-size: 0.95rem;
 }
 
-/* Markdown Typography (Identical feel to ayuvida.github.io) */
+/* Markdown Typography (Identical feel to warvida.github.io) */
 .markdown-body h1 {
   font-family: var(--font-serif);
   font-size: 2.05rem;
