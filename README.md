@@ -12,11 +12,11 @@
   <a href="https://surga.gitlab.io">
     <img src="https://img.shields.io/badge/Portal-surga.gitlab.io-0E0E11?style=for-the-badge&logo=gitlab&logoColor=D4AF37" alt="Portal Surga GitLab" />
   </a>
-  <a href="https://x.com/warsubic">
-    <img src="https://img.shields.io/badge/X-@warsubic-0E0E11?style=for-the-badge&logo=x&logoColor=E4E4E7" alt="X @warsubic" />
+  <a href="https://x.com/warvida">
+    <img src="https://img.shields.io/badge/X-@warvida-0E0E11?style=for-the-badge&logo=x&logoColor=E4E4E7" alt="X @warvida" />
   </a>
-  <a href="https://t.me/warsubi">
-    <img src="https://img.shields.io/badge/Telegram-@warsubi-0E0E11?style=for-the-badge&logo=telegram&logoColor=E4E4E7" alt="Telegram @warsubi" />
+  <a href="https://t.me/warvida">
+    <img src="https://img.shields.io/badge/Telegram-@warvida-0E0E11?style=for-the-badge&logo=telegram&logoColor=E4E4E7" alt="Telegram @warvida" />
   </a>
   <a href="mailto:warsaldo@proton.me">
     <img src="https://img.shields.io/badge/Email-warsaldo%40proton.me-0E0E11?style=for-the-badge&logo=protonmail&logoColor=D4AF37" alt="Email Warvida" />
@@ -118,8 +118,8 @@ Muara dari seluruh kerja teknologi—mengubah efisiensi algoritma menjadi ketaha
 <p align="center">
   <a href="https://warvida.github.io"><b>warvida.github.io</b></a> &nbsp;·&nbsp;
   <a href="https://surga.gitlab.io"><b>surga.gitlab.io</b></a> &nbsp;·&nbsp;
-  <a href="https://x.com/warsubic"><b>X @warsubic</b></a> &nbsp;·&nbsp;
-  <a href="https://t.me/warsubi"><b>Telegram @warsubi</b></a> &nbsp;·&nbsp;
+  <a href="https://x.com/warvida"><b>X @warvida</b></a> &nbsp;·&nbsp;
+  <a href="https://t.me/warvida"><b>Telegram @warvida</b></a> &nbsp;·&nbsp;
   <a href="mailto:warsaldo@proton.me"><b>warsaldo@proton.me</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/warvida"><b>GitHub @warvida</b></a>
 </p>
