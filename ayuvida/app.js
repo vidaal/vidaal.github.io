@@ -1,5 +1,5 @@
 const KUNCI = 'ayuvida-v1';
-const awal = { modal: 100, akun: 100, risiko: 1, batas: 3, trades: [], pools: [] };
+const awal = { modal: 100, akun: 100, risiko: 1, batas: 3, batasNom: false, target: 3, targetNom: false, trades: [], pools: [] };
 const $ = id => document.getElementById(id);
 const angka = v => Number(v) || 0;
 
@@ -10,6 +10,7 @@ function rapikan(d) {
     ...teks.map(k => [k, String(o?.[k] ?? '')]), ...nomor.map(k => [k, angka(o?.[k])])]);
   return {
     modal: angka(d.modal), akun: d.akun === 1 ? 1 : 100, risiko: angka(d.risiko), batas: angka(d.batas),
+    batasNom: d.batasNom === true, target: d.target === undefined ? 3 : angka(d.target), targetNom: d.targetNom === true,
     trades: d.trades.map(t => ambil(t, ['tgl', 'catatan'], ['arah', 'lot', 'masuk', 'keluar', 'biaya', 'kontrak'])),
     pools: d.pools.map(p => ambil(p, ['nama', 'plat'], ['setor', 'nilai', 'fee']))
   };
@@ -80,6 +81,16 @@ function grafik(titik) {
   $('grafikInfo').textContent = 'Garis putus-putus adalah modal awal.';
 }
 
+// Mengisi sepasang kolom % dan USD, lalu mengembalikan nilai USD
+function pasangan(nama, dasar) {
+  const nom = data[nama + 'Nom'], v = data[nama];
+  const usdNya = nom ? v : dasar * v / 100;
+  const persen = nom ? (dasar ? v / dasar * 100 : 0) : v;
+  for (const [id, isi, sumber] of [[nama + 'Persen', persen, !nom], [nama + 'Nominal', usdNya, nom]])
+    if (!sumber || document.activeElement !== $(id)) $(id).value = +isi.toFixed(2);
+  return { usd: usdNya, persen };
+}
+
 function tampil() {
   const urut = [...data.trades].sort((a, b) => a.tgl.localeCompare(b.tgl));
   const titik = urut.reduce((s, t) => [...s, s.at(-1) + hasil(t)], [data.modal]);
@@ -87,7 +98,12 @@ function tampil() {
   const today = hariIni();
   const pnlHari = urut.filter(t => t.tgl === today).reduce((s, t) => s + hasil(t), 0);
   const saldoPagi = saldo - pnlHari;
-  const batasUsd = Math.max(0, saldoPagi * data.batas / 100);
+  const dasar = Math.max(0, saldoPagi);
+  const batas = pasangan('batas', dasar), target = pasangan('target', dasar);
+  const batasUsd = batas.usd;
+  const tercapai = target.usd > 0 && pnlHari >= target.usd;
+  const persen = n => n.toLocaleString('id-ID', { maximumFractionDigits: 2 }) + '%';
+  $('ringkasBatas').textContent = `Dihitung dari saldo awal hari ${usd(dasar)}. Berhenti jika rugi ${usd(batas.usd)} (${persen(batas.persen)}) atau untung ${usd(target.usd)} (${persen(target.persen)}).`;
   const rugi = Math.max(0, -pnlHari);
   const stop = saldo <= 0 || (rugi > 0 && rugi >= batasUsd);
 
@@ -100,6 +116,8 @@ function tampil() {
   $('meterIsi').style.width = (stop ? 100 : batasUsd ? rugi / batasUsd * 100 : 0) + '%';
   $('pesanRisiko').textContent = stop
     ? 'Batas rugi hari ini tercapai. Berhenti trading sampai besok.'
+    : tercapai
+    ? `Target untung hari ini ${usd(target.usd)} tercapai. Pertimbangkan berhenti dan amankan hasilnya.`
     : `Jatah rugi hari ini tersisa ${usd(batasUsd - rugi)} dari ${usd(batasUsd)}.`;
 
   // Lot dibulatkan ke bawah, dan tidak melebihi sisa jatah harian
@@ -140,9 +158,14 @@ function tampil() {
   $('il').textContent = r > 0 ? ((2 * Math.sqrt(r) / (1 + r) - 1) * 100).toFixed(2) + '%' : '-';
 }
 
-function isiPengaturan() { for (const k of ['modal', 'risiko', 'batas']) $(k).value = data[k]; $('akun').value = data.akun; }
+function isiPengaturan() { for (const k of ['modal', 'risiko']) $(k).value = data[k]; $('akun').value = data.akun; }
 
-for (const k of ['modal', 'risiko', 'batas'])
+for (const nama of ['batas', 'target'])
+  for (const [akhiran, nom] of [['Persen', false], ['Nominal', true]])
+    $(nama + akhiran).addEventListener('input', e => {
+      data[nama] = Math.max(0, angka(e.target.value)); data[nama + 'Nom'] = nom; simpan(); tampil();
+    });
+for (const k of ['modal', 'risiko'])
   $(k).addEventListener('input', () => { data[k] = Math.max(0, angka($(k).value)); simpan(); tampil(); });
 $('akun').addEventListener('change', () => { data.akun = angka($('akun').value); simpan(); tampil(); });
 $('sl').addEventListener('input', tampil);
