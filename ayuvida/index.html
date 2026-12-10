@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="../assets/ayuvida-emblem.png">
+<title>Ayuvida</title>
+<meta name="claude:search" content="Ayuvida adalah dashboard pribadi untuk trading emas XAUUSD dan liquidity pool: jurnal transaksi, kalkulator lot, batas rugi harian, dan hitungan impermanent loss. Data diisi sendiri.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="merek"><img src="../assets/ayuvida-emblem.png" alt="Logo Ayuvida" width="72" height="72"><div><h1>Ayuvida</h1><p>Kehidupan yang Bernilai</p></div></div>
+    <label>Modal awal (USD)<input id="modal" type="number" min="0" step="any"></label>
+  </header>
+
+  <section class="status" aria-live="polite">
+    <div class="stats">
+      <div><span>Saldo trading</span><b id="saldo"></b></div>
+      <div><span>Hasil hari ini</span><b id="hariIni"></b></div>
+      <div><span>Win rate</span><b id="winrate"></b></div>
+      <div><span>Nilai pool + fee</span><b id="totalPool"></b></div>
+    </div>
+    <div class="meter"><i id="meterIsi"></i></div>
+    <p id="pesanRisiko"></p>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>Kalkulator lot XAUUSD</h2>
+      <div class="form">
+        <label class="full">Jenis akun<select id="akun"><option value="100">Standar</option><option value="1">Cent</option></select></label>
+        <label>Risiko per transaksi (%)<input id="risiko" type="number" min="0" step="any"></label>
+        <label>Batas rugi harian (%)<input id="batas" type="number" min="0" step="any"></label>
+        <label class="full">Jarak stop loss (USD harga emas)<input id="sl" type="number" min="0" step="any" value="5"></label>
+      </div>
+      <p class="hasil">Lot maksimal <b id="lot"></b></p>
+      <p class="kecil" id="lotInfo"></p>
+    </section>
+
+    <section>
+      <h2>Saldo dari waktu ke waktu</h2>
+      <svg id="grafik" viewBox="0 0 320 150" role="img" aria-label="Grafik saldo"></svg>
+      <p class="kecil" id="grafikInfo"></p>
+    </section>
+  </div>
+
+  <section>
+    <h2>Jurnal trading emas</h2>
+    <form id="formTrade" class="form baris">
+      <label>Tanggal<input id="tgl" type="date" required></label>
+      <label>Arah<select id="arah"><option value="1">Buy</option><option value="-1">Sell</option></select></label>
+      <label>Lot<input id="tlot" type="number" min="0.01" step="0.01" required></label>
+      <label>Harga masuk<input id="masuk" type="number" min="0" step="any" required></label>
+      <label>Harga keluar<input id="keluar" type="number" min="0" step="any" required></label>
+      <label>Biaya (USD)<input id="biaya" type="number" step="any" value="0"></label>
+      <label class="lebar">Catatan<input id="catatan" maxlength="140" placeholder="Alasan masuk"></label>
+      <button>Simpan transaksi</button>
+    </form>
+    <div class="scroll"><table>
+      <thead><tr><th>Tanggal</th><th>Arah</th><th>Lot</th><th>Masuk</th><th>Keluar</th><th>Hasil</th><th>Catatan</th><th></th></tr></thead>
+      <tbody id="trades"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Posisi pool</h2>
+    <form id="formPool" class="form baris">
+      <label>Pasangan<input id="pnama" required placeholder="PAXG/USDC"></label>
+      <label>Platform<input id="pplat" required placeholder="Nama DEX dan jaringan"></label>
+      <label>Disetor (USD)<input id="psetor" type="number" min="0" step="any" required></label>
+      <label>Nilai kini (USD)<input id="pnilai" type="number" min="0" step="any" required></label>
+      <label>Fee terkumpul (USD)<input id="pfee" type="number" min="0" step="any" value="0"></label>
+      <button>Simpan posisi</button>
+    </form>
+    <div class="scroll"><table>
+      <thead><tr><th>Pasangan</th><th>Platform</th><th>Disetor</th><th>Nilai kini</th><th>Fee</th><th>Hasil</th><th></th></tr></thead>
+      <tbody id="pools"></tbody>
+    </table></div>
+    <div class="il">
+      <label>Jika harga satu token berubah (%) terhadap pasangannya<input id="ubah" type="number" min="-99" step="any" value="20"></label>
+      <p class="hasil">Impermanent loss <b id="il"></b></p>
+      <p class="kecil">Untuk pool 50/50 rentang penuh, dibanding hanya menyimpan kedua token. Pool dengan rentang sempit bisa rugi lebih besar. Belum termasuk fee.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cadangan data</h2>
+    <p class="kecil">Data tersimpan hanya di browser ini. Salin cadangannya secara berkala. Untuk memulihkan, tempel teks cadangan di kotak lalu tekan Pulihkan.</p>
+    <textarea id="cadangan" rows="4" aria-label="Teks cadangan"></textarea>
+    <div class="tombol">
+      <button type="button" id="salin">Salin cadangan</button>
+      <button type="button" id="pulih" class="sekunder">Pulihkan</button>
+      <span id="infoCadangan" class="kecil" role="status"></span>
+    </div>
+  </section>
+  <footer>Jurnal emas, pool, dan pagar risiko · <a href="https://ayuvida.github.io/">ayuvida.github.io</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
