@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roda Putar</title>
+<meta name="claude:search" content="Roda putar gratis untuk undian ringan atau memilih secara acak. Isi roda bisa diganti sendiri, tiap bagian berpeluang sama. Tanpa uang dan tanpa deposit.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: roda di tengah, daftar isi roda di bawahnya */
+:root{--bg:#0f1020;--card:#1a1b30;--fg:#f4f2ff;--muted:#a9a6c4;--line:#34345a;--gold:#f0ad3c;--accent:#9b12c9;color-scheme:dark}
+body{margin:0;background:radial-gradient(circle at 50% 30%,#2c2048,var(--bg) 60%);background-color:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:520px;margin:0 auto;padding-block:24px;text-align:center;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+h1{margin:0;font-size:28px}
+.panggung{position:relative;padding-top:14px}
+canvas{width:100%;height:auto;display:block}
+.tunjuk{position:absolute;top:0;left:50%;transform:translateX(-50%);width:42px;height:56px;background:var(--accent);clip-path:polygon(0 25%,50% 0,100% 25%,50% 100%)}
+#putar{position:absolute;left:50%;top:calc(50% + 7px);transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border-radius:50%;border:6px solid #5a2a78;background:#12121a;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#hasil{margin:0;font-size:22px;font-weight:700;color:var(--gold);min-height:1.5em;overflow-wrap:anywhere}
+label{display:grid;gap:6px;text-align:left;color:var(--muted)}
+textarea{box-sizing:border-box;width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Roda Putar</h1>
+  <div class="panggung">
+    <canvas id="roda" width="1000" height="1000" role="img" aria-label="Roda putar"></canvas>
+    <div class="tunjuk"></div>
+    <button id="putar" type="button">PUTAR</button>
+  </div>
+  <p id="hasil" role="status"></p>
+  <label>Isi roda (satu per baris, 2 sampai 16)<textarea id="isi" rows="8">Kopi gratis
+Pilih film
+Traktir teman
+Istirahat 15 menit
+Baca 10 halaman
+Jalan kaki
+Coba lagi
+Bebas pilih</textarea></label>
+  <small>Tiap bagian berpeluang sama. Tidak ada uang yang terlibat.</small>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const c = $('roda').getContext('2d');
+const warna = ['#d49a22', '#3f7fe0', '#13803a', '#27ad5c'];
+let sudut = 0, berputar = false;
+try { const s = localStorage.getItem('roda-isi'); if (s !== null) $('isi').value = s; } catch (e) {}
+
+const daftar = () => $('isi').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 16);
+
+function lingkar(r, isi) { c.beginPath(); c.arc(500, 500, r, 0, 2 * Math.PI); c.fillStyle = isi; c.fill(); }
+
+function gambar() {
+  const d = daftar(), n = Math.max(d.length, 1), a = 2 * Math.PI / n;
+  c.clearRect(0, 0, 1000, 1000);
+  lingkar(495, '#f0ad3c');
+  lingkar(430, '#34104f');
+  for (let i = 0; i < n; i++) {
+    const mulai = sudut - Math.PI / 2 + i * a;
+    c.beginPath(); c.moveTo(500, 500); c.arc(500, 500, 415, mulai, mulai + a); c.closePath();
+    // Hindari dua warna sama bersebelahan di sambungan
+    c.fillStyle = warna[i === n - 1 && i % 4 === 0 ? 1 : i % 4]; c.fill();
+    c.strokeStyle = '#34104f'; c.lineWidth = 6; c.stroke();
+    c.save(); c.translate(500, 500); c.rotate(mulai + a / 2);
+    c.fillStyle = '#fff'; c.font = '700 29px system-ui,sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle';
+    let t = d[i] || '';
+    while (t && c.measureText(t).width > 265) t = t.slice(0, -2) + '…';
+    c.fillText(t, 390, 0); c.restore();
+  }
+  for (let i = 0; i < 16; i++) {
+    const s = i * Math.PI / 8 + Math.PI / 16;
+    c.beginPath(); c.arc(500 + 462 * Math.cos(s), 500 + 462 * Math.sin(s), 13, 0, 2 * Math.PI);
+    c.fillStyle = '#fff6d8'; c.fill();
+  }
+  $('putar').disabled = berputar || d.length < 2;
+}
+
+function acak(n) {
+  const x = new Uint32Array(1), batas = Math.floor(2 ** 32 / n) * n;
+  do crypto.getRandomValues(x); while (x[0] >= batas);
+  return x[0] % n;
+}
+
+$('putar').onclick = () => {
+  const d = daftar(), n = d.length, a = 2 * Math.PI / n, pilih = acak(n);
+  const penuh = 2 * Math.PI, awal = sudut % penuh;
+  const geser = (Math.random() - 0.5) * a * 0.8;
+  const tujuan = 6 * penuh + ((penuh - (pilih + 0.5) * a + geser) % penuh + penuh) % penuh;
+  const lama = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 4500;
+  let t0;
+  berputar = true; $('isi').disabled = true; $('hasil').textContent = '';
+  function langkah(t) {
+    t0 ??= t;
+    const p = Math.min(1, (t - t0) / lama);
+    sudut = awal + (tujuan - awal) * (1 - (1 - p) ** 4);
+    gambar();
+    if (p < 1) return requestAnimationFrame(langkah);
+    berputar = false; $('isi').disabled = false; gambar();
+    $('hasil').textContent = 'Hasil: ' + d[pilih];
+  }
+  requestAnimationFrame(langkah);
+};
+
+$('isi').addEventListener('input', () => {
+  try { localStorage.setItem('roda-isi', $('isi').value); } catch (e) {}
+  $('hasil').textContent = ''; gambar();
+});
+gambar();
+</script>
+</body>
+</html>
