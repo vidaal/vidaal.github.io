@@ -28,13 +28,23 @@
     <p id="pesanRisiko"></p>
   </section>
 
+  <section>
+    <h2>Batas rugi dan target untung harian</h2>
+    <div class="form">
+      <label>Batas rugi (%)<input id="batasPersen" type="number" min="0" step="any"></label>
+      <label>Batas rugi (USD)<input id="batasNominal" type="number" min="0" step="any"></label>
+      <label>Target untung (%)<input id="targetPersen" type="number" min="0" step="any"></label>
+      <label>Target untung (USD)<input id="targetNominal" type="number" min="0" step="any"></label>
+    </div>
+    <p class="kecil" id="ringkasBatas"></p>
+  </section>
+
   <div class="grid">
     <section>
       <h2>Kalkulator lot XAUUSD</h2>
       <div class="form">
         <label class="full">Jenis akun<select id="akun"><option value="100">Standar</option><option value="1">Cent</option></select></label>
         <label>Risiko per transaksi (%)<input id="risiko" type="number" min="0" step="any"></label>
-        <label>Batas rugi harian (%)<input id="batas" type="number" min="0" step="any"></label>
         <label class="full">Jarak stop loss (USD harga emas)<input id="sl" type="number" min="0" step="any" value="5"></label>
       </div>
       <p class="hasil">Lot maksimal <b id="lot"></b></p>
