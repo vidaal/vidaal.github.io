@@ -33,6 +33,7 @@ small{color:var(--muted)}
     <button id="putar" type="button">PUTAR</button>
   </div>
   <p id="hasil" role="status"></p>
+  <label style="display:flex;justify-content:center;gap:8px"><input id="suara" type="checkbox" checked> Suara</label>
   <label>Isi roda (satu per baris, 2 sampai 16)<textarea id="isi" rows="8">Kopi gratis
 Pilih film
 Traktir teman
@@ -85,7 +86,19 @@ function acak(n) {
   return x[0] % n;
 }
 
+// Suara dibuat langsung di browser, tanpa file audio
+let audio;
+function nada(frekuensi, lama, tunda = 0) {
+  if (!audio || !$('suara').checked) return;
+  const t = audio.currentTime + tunda, o = audio.createOscillator(), g = audio.createGain();
+  o.type = 'triangle'; o.frequency.value = frekuensi;
+  g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + lama);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + lama);
+}
+
 $('putar').onclick = () => {
+  try { audio ??= new AudioContext(); audio.resume(); } catch (e) {}
+  let bagian = Math.floor(sudut / (2 * Math.PI / daftar().length));
   const d = daftar(), n = d.length, a = 2 * Math.PI / n, pilih = acak(n);
   const penuh = 2 * Math.PI, awal = sudut % penuh;
   const geser = (Math.random() - 0.5) * a * 0.8;
@@ -98,9 +111,13 @@ $('putar').onclick = () => {
     const p = Math.min(1, (t - t0) / lama);
     sudut = awal + (tujuan - awal) * (1 - (1 - p) ** 4);
     gambar();
+    // Bunyi "tik" setiap satu bagian melewati penunjuk
+    const kini = Math.floor(sudut / a);
+    if (kini !== bagian) { bagian = kini; nada(900, 0.04); }
     if (p < 1) return requestAnimationFrame(langkah);
     berputar = false; $('isi').disabled = false; gambar();
     $('hasil').textContent = 'Hasil: ' + d[pilih];
+    [523, 659, 784, 1047].forEach((f, i) => nada(f, 0.25, i * 0.12));
   }
   requestAnimationFrame(langkah);
 };
